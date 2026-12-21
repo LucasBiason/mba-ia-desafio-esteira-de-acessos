@@ -12,11 +12,11 @@ from pydantic import BaseModel, ConfigDict
 class Pedido(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    tipo: Literal["admissao", "desligamento"] | None
-    pessoa: str | None
-    time: str | None
-    cargo: str | None
-    nivel: str | None
+    tipo: Literal["admissao", "desligamento"] | None = None
+    pessoa: str | None = None
+    time: str | None = None
+    cargo: str | None = None
+    nivel: str | None = None
 
 
 INSTRUCAO = """
