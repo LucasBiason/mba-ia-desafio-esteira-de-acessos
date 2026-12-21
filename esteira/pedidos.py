@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from google.adk import Event, Runner, Workflow
 from google.adk.apps.app import App
+from google.adk.events import EventActions
 from google.adk.sessions import Session
 from google.adk.sessions.sqlite_session_service import SqliteSessionService
 from google.genai import types
@@ -85,11 +86,15 @@ class Pedidos:
         except Exception as erro:
             # A API evita expor o texto da exceção de um provedor ou credenciais.
             sessao = await self.obter(pedido_id)
-            detalhe = {"erro": type(erro).__name__}
-            if isinstance(getattr(erro, "code", None), int):
-                detalhe["codigo"] = erro.code
+            detalhe: dict[str, str | int] = {"erro": type(erro).__name__}
+            codigo = getattr(erro, "code", None)
+            if isinstance(codigo, int):
+                detalhe["codigo"] = codigo
             falha = Event(
-                author="esteira", state={"situacao": "falhou", "falha": detalhe}
+                author="esteira",
+                actions=EventActions(
+                    state_delta={"situacao": "falhou", "falha": detalhe}
+                ),
             )
             await self.sessoes.append_event(session=sessao, event=falha)
         return apresentar(await self.obter(pedido_id))

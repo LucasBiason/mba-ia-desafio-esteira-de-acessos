@@ -61,7 +61,7 @@ def historico(sessao: Session) -> tuple[dict | None, list[dict]]:
                 or evento.author != "user"
             ):
                 continue
-            detalhe = {"pendencia_id": resposta.id, **resposta.response}
+            detalhe = {"pendencia_id": resposta.id, **(resposta.response or {})}
             if pendencia["tipo"] == "aprovacao":
                 etapa = "decisao_gestor"
                 detalhe["gestor"] = pendencia["gestor"]

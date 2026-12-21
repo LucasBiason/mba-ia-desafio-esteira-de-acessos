@@ -4,7 +4,7 @@ from dataclasses import asdict
 
 import httpx
 from google.adk import Context, Event, Workflow
-from google.adk.events import RequestInput
+from google.adk.events import EventActions, RequestInput
 from google.adk.models import BaseLlm
 from google.adk.workflow import START, JoinNode, node
 
@@ -39,10 +39,15 @@ def criar_fluxo(
         ctx.state["pedido"] = resultado.pedido.model_dump()
         ctx.state["campo"] = resultado.campo
         if resultado.campo:
-            return Event(route="perguntar", output=resultado.campo)
+            return Event(
+                actions=EventActions(route="perguntar"), output=resultado.campo
+            )
         ctx.state["email"] = resultado.email
         ctx.state["gestor"] = resultado.gestor
-        return Event(route=pedido.tipo, output=resultado.pedido.model_dump())
+        return Event(
+            actions=EventActions(route=pedido.tipo),
+            output=resultado.pedido.model_dump(),
+        )
 
     def perguntar(node_input: str):
         return RequestInput(
@@ -82,10 +87,12 @@ def criar_fluxo(
         falhas = {k: r["falha"] for k, r in node_input.items() if r["falha"]}
         if falhas:
             ctx.state["falha"] = falhas
-            return Event(route="fim", output=falhas)
+            return Event(actions=EventActions(route="fim"), output=falhas)
         if ctx.state.get("sensiveis"):
-            return Event(route="gestor", output=ctx.state["sensiveis"])
-        return Event(route="fim", output="Lote confirmado")
+            return Event(
+                actions=EventActions(route="gestor"), output=ctx.state["sensiveis"]
+            )
+        return Event(actions=EventActions(route="fim"), output="Lote confirmado")
 
     def solicitar_aprovacao(ctx: Context, node_input: list):
         gestor = ctx.state["gestor"]
@@ -98,8 +105,10 @@ def criar_fluxo(
         pendentes = ctx.state["sensiveis"]
         ctx.state["sensiveis"] = []
         if node_input["aprovado"] is True:
-            return Event(route="conceder", output=pendentes)
-        return Event(route="fim", output="Acessos sensíveis recusados")
+            return Event(actions=EventActions(route="conceder"), output=pendentes)
+        return Event(
+            actions=EventActions(route="fim"), output="Acessos sensíveis recusados"
+        )
 
     def finalizar(ctx: Context):
         ctx.state["situacao"] = "falhou" if ctx.state.get("falha") else "concluido"
