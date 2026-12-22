@@ -38,14 +38,20 @@ O texto do RH e a extração são entradas sem privilégio. O modelo não recebe
 
 | Componente | Responsabilidade e fronteira |
 | --- | --- |
-| `esteira/api.py` | Compor a aplicação local, validar corpos com Pydantic e expor as quatro rotas. Não há middleware de autenticação no exercício. |
-| `esteira/pedidos.py` | Controlar o Runner, localizar a sessão, bloquear respostas concorrentes e validar a pendência antes da retomada. |
-| `esteira/agente.py` | Configurar instrução e esquema de saída do agente. Aceitar campos ausentes sem autorizar ações. |
-| `esteira/diretorio.py` | Consultar as ferramentas MCP, resolver identidade e perfil ou indicar o campo a perguntar. |
-| `esteira/politica.py` | Normalizar nomes, reunir recursos e separar os sensíveis. Enumerar times e canais disponíveis para desligamento. |
-| `esteira/sistemas.py` | Conciliar operações HTTP e registrar cada tentativa, incluindo leituras e erros. |
-| `esteira/fluxo.py` | Rotear, pausar com RequestInput, abrir ramos por sistema e unir resultados. |
-| `esteira/auditoria.py` | Projetar eventos persistidos em histórico e pendência. A sessão do ADK é o repositório, sem ORM adicional. |
+| `esteira/api.py` | Compor a aplicação local, configurar as dependências e registrar as quatro rotas. Autenticação está fora do escopo. |
+| `esteira/routes/pedidos.py`, `esteira/schemas/` | Receber parâmetros HTTP, validar o formato de entrada, encaminhar os casos de uso e traduzir exceções para códigos HTTP. |
+| `esteira/controllers/pedidos.py` | Coordenar o Runner, consultar o repositório, bloquear respostas concorrentes e acionar a validação antes da retomada. |
+| `esteira/repositories/pedidos.py` | Encapsular as operações de sessão SQLite do ADK e preservar o estado e eventos. |
+| `esteira/models/` | Definir o pedido estruturado e o recurso de acesso, sem dependência dos adaptadores. |
+| `esteira/agents/leitor.py` | Configurar instrução e esquema de saída do agente. Aceitar campos ausentes sem autorizar ações. |
+| `esteira/validators/diretorio.py`, `esteira/validators/pendencia.py` | Conferir identidade, perfil e campos da resposta; exigir que a resposta corresponda à pendência ativa. |
+| `esteira/integrations/diretorio_mcp.py` | Estabelecer a sessão MCP e executar consultas de cadastro no serviço externo. |
+| `esteira/policies/acesso.py` | Normalizar nomes, reunir recursos e separar os sensíveis. Enumerar times e canais disponíveis para desligamento. |
+| `esteira/integrations/sistemas.py` | Conciliar operações HTTP e registrar cada tentativa, incluindo leituras e erros. |
+| `esteira/workflows/fluxo.py` | Rotear, pausar com RequestInput, abrir ramos por sistema e unir resultados. |
+| `esteira/observability/auditoria.py`, `esteira/serializers/pedido.py` | Projetar eventos em histórico, identificar pendência ativa e formar o envelope HTTP de saída. |
+
+Cada operação publica a saída do controller por meio do serializer. O lock mantido pelo controller protege a validação de uma pendência e sua execução de concorrência local, enquanto o serviço de sessões do ADK controla a persistência. O contrato assume um pedido por vez e cobre o reinício durante as duas modalidades de espera humana.
 
 ## 5. Contratos de interface
 
@@ -66,7 +72,7 @@ Um identificador de sessão associa o pedido à sequência de eventos. O pedido 
 
 ## 7. Estratégia de testes
 
-Testes em `tests/` cobrem invariantes, clientes e a API com respostas controladas do modelo. A prova final usa o [contrato](contract.md), um clone limpo, Gemini do AI Studio e os dois serviços oficiais. A suíte em `testes/` cobre os simuladores. Nenhum teste automatizado com modelo controlado comprova a extração real.
+Testes em `esteira/tests/` cobrem invariantes, clientes e a API com respostas controladas do modelo. A prova final usa o [contrato](contract.md), um clone limpo, Gemini do AI Studio e os dois serviços oficiais. A suíte em `testes/` cobre os simuladores. Nenhum teste automatizado com modelo controlado comprova a extração real.
 
 | Critério | Teste | Evidência esperada |
 | --- | --- | --- |

@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from esteira.politica import Acesso, abrangencia, admissao, email_corporativo
+from esteira.models.acesso import Acesso
+from esteira.policies.acesso import abrangencia, admissao, email_corporativo
 
 
 @pytest.mark.parametrize(

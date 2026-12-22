@@ -1,17 +1,16 @@
 """Grafo ADK. O agente lê, os nós de código validam e aplicam a política."""
 
+from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 
-import httpx
-from google.adk import Context, Event, Workflow
+from google.adk import Agent, Context, Event, Workflow
 from google.adk.events import EventActions, RequestInput
-from google.adk.models import BaseLlm
 from google.adk.workflow import START, JoinNode, node
 
-from .agente import Pedido, leitor
-from .diretorio import PERGUNTAS, conferir, respaldado
-from .politica import SISTEMAS, Acesso, Sistema, abrangencia, admissao
-from .sistemas import Ramo
+from esteira.models.acesso import SISTEMAS, Acesso, Sistema
+from esteira.models.pedido import Pedido
+from esteira.policies.acesso import abrangencia, admissao
+from esteira.validators.diretorio import PERGUNTAS, Conferencia, respaldado
 
 
 def _corrigir(ctx: Context, extraido: Pedido) -> Pedido:
@@ -29,13 +28,16 @@ def _corrigir(ctx: Context, extraido: Pedido) -> Pedido:
 
 
 def criar_fluxo(
-    modelo: str | BaseLlm, politica: dict, diretorio: str, cliente: httpx.AsyncClient
+    agente: Agent,
+    politica: dict,
+    conferir: Callable[[Pedido, str], Awaitable[Conferencia]],
+    atender: Callable[
+        [Sistema, str, list[Acesso], bool], Awaitable[tuple[dict, list[dict]]]
+    ],
 ) -> Workflow:
-    agente = leitor(modelo)
-
     async def validar(ctx: Context, node_input: Pedido):
         pedido = _corrigir(ctx, node_input) if ctx.state.get("campo") else node_input
-        resultado = await conferir(pedido, ctx.state["texto"], diretorio)
+        resultado = await conferir(pedido, ctx.state["texto"])
         ctx.state["pedido"] = resultado.pedido.model_dump()
         ctx.state["campo"] = resultado.campo
         if resultado.campo:
@@ -72,11 +74,13 @@ def criar_fluxo(
     def criar_ramo(sistema: Sistema):
         @node(name=f"atender_{sistema}")
         async def executar(ctx: Context, node_input: list[Acesso]):
-            ramo = Ramo(cliente, sistema, ctx.state["email"])
-            resultado = await ramo.executar(
-                node_input, desligamento=ctx.state["pedido"]["tipo"] == "desligamento"
+            resultado, chamadas = await atender(
+                sistema,
+                ctx.state["email"],
+                node_input,
+                ctx.state["pedido"]["tipo"] == "desligamento",
             )
-            return Event(output=resultado, custom_metadata={"chamadas": ramo.chamadas})
+            return Event(output=resultado, custom_metadata={"chamadas": chamadas})
 
         return executar
 

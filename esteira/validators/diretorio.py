@@ -1,14 +1,14 @@
-"""Conferência de identidade e perfil na fronteira MCP somente leitura."""
+"""Valide o texto do RH e confronte o perfil com as consultas do diretório."""
 
-import asyncio
 import re
+from collections.abc import Awaitable, Callable
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 
-from mcp import ClientSession
-from mcp.client.streamable_http import streamable_http_client
+from esteira.models.pedido import Pedido
+from esteira.policies.acesso import email_corporativo, normalizar
 
-from .agente import Pedido
-from .politica import email_corporativo, normalizar
+type Consulta = Callable[..., Awaitable[dict]]
 
 PERGUNTAS = {
     "tipo": "O pedido é de admissão ou desligamento?",
@@ -44,28 +44,18 @@ def respaldado(valor: str | None, texto: str) -> bool:
     return bool(termo) and f" {termo} " in f" {_termos(texto)} "
 
 
-async def _chamar(sessao: ClientSession, ferramenta: str, **argumentos: str) -> dict:
-    resultado = await sessao.call_tool(ferramenta, argumentos)
-    if resultado.isError or not isinstance(resultado.structuredContent, dict):
-        raise RuntimeError("Diretório sem resultado estruturado.")
-    return resultado.structuredContent
-
-
-async def conferir(pedido: Pedido, texto: str, url: str) -> Conferencia:
+async def validar(
+    pedido: Pedido, texto: str, diretorio: AbstractAsyncContextManager[Consulta]
+) -> Conferencia:
     if not pedido.tipo:
         return Conferencia(pedido, campo="tipo")
     if not pedido.pessoa or not respaldado(pedido.pessoa, texto):
         return Conferencia(pedido, campo="pessoa")
 
-    async with (
-        asyncio.timeout(15),
-        streamable_http_client(url) as (leitura, escrita, _),
-        ClientSession(leitura, escrita) as sessao,
-    ):
-        await sessao.initialize()
+    async with diretorio as consultar:
         if pedido.tipo == "desligamento":
-            cadastro = await _chamar(
-                sessao, "consultar_colaborador", nome_ou_email=pedido.pessoa
+            cadastro = await consultar(
+                "consultar_colaborador", nome_ou_email=pedido.pessoa
             )
             if not cadastro["encontrado"] or cadastro.get("situacao") != "ativo":
                 return Conferencia(pedido, campo="pessoa")
@@ -85,11 +75,11 @@ async def conferir(pedido: Pedido, texto: str, url: str) -> Conferencia:
             return Conferencia(pedido, campo="pessoa")
         if not pedido.time or not respaldado(pedido.time, texto):
             return Conferencia(pedido, campo="time")
-        time = await _chamar(sessao, "consultar_time", nome_ou_id=pedido.time)
+        time = await consultar("consultar_time", nome_ou_id=pedido.time)
         if not time["encontrado"]:
             return Conferencia(pedido, campo="time")
 
-        perfil = await _chamar(sessao, "listar_cargos")
+        perfil = await consultar("listar_cargos")
         cargos = {_termos(c["nome"]): c["id"] for c in perfil["cargos"]}
         niveis = {_termos(n): n for n in perfil["niveis"]}
         cargo = cargos.get(_termos(pedido.cargo or ""))

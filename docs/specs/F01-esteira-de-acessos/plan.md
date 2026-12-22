@@ -45,3 +45,11 @@ O starter da revisão 9acdff9 fornece os dados e os dois serviços. Os passos se
 - Ações: substituir o enunciado pelo README de distribuição, conferir referências e executar o contrato num clone isolado.
 - Testes: iniciar os três processos, usar Gemini real, conferir os sete perfis, as pausas e as árvores protegidas. Distinguir o ensaio com resposta controlada da validação com o modelo real.
 - Critérios: F01-AC01, F01-AC02, F01-AC03, F01-AC04, F01-AC05, F01-AC10, F01-AC26, F01-AC27, F01-SEC03.
+
+### SI01.6 — Organizar as fronteiras do backend
+
+- Tipo: refatoração arquitetural.
+- Depende de: SI01.5.
+- Ações: separar transporte HTTP, coordenação de pedidos, validação, modelos, política, persistência ADK, agente, workflow, adaptadores externos e projeções de saída. Preservar as rotas HTTP, a identidade dos eventos e das sessões, os comandos públicos, a política e as três árvores protegidas.
+- Testes: repetir a suíte local e o contrato completo com Gemini real em clone isolado, incluindo retomada em outra instância. Conferir as referências da documentação e a instalação dos pacotes pelo uv.
+- Critérios: todos os F01-AC01 a F01-AC27, F01-SEC01 a F01-SEC03 e NFR01-AC01 a NFR01-AC02.

@@ -4,7 +4,7 @@ Uma admissão ou um desligamento começa com uma frase do RH. A API devolve o pe
 
 ## Arquitetura
 
-A aplicação usa Python 3.12, FastAPI e Google ADK 2.2.0. Cada pedido é uma sessão SQLite do ADK. O [grafo](esteira/fluxo.py) combina um agente de leitura com nós de código e uma junção explícita dos quatro sistemas.
+A aplicação usa Python 3.12, FastAPI e Google ADK 2.2.0. Cada pedido é uma sessão SQLite do ADK. O [grafo](esteira/workflows/fluxo.py) combina um agente de leitura com nós de código e uma junção explícita dos quatro sistemas.
 
 ```mermaid
 flowchart TD
@@ -33,24 +33,58 @@ flowchart TD
     Decidir -->|Não| Fim
 ```
 
-1. [A API](esteira/api.py) valida o corpo. [Pedidos](esteira/pedidos.py) cria uma sessão por ID e executa o `Runner` da `App`. O consumidor percorre a execução até a pausa ou o fim.
-2. [O agente](esteira/agente.py) extrai tipo, pessoa, time, cargo e nível. Usa `output_schema=Pedido` e não possui ferramentas de escrita. O ADK pode omitir campos nulos ao validar a saída de um agente. Os campos aceitam ausência no esquema para que o nó seguinte consiga perguntar ao RH.
-3. [O diretório](esteira/diretorio.py) consulta `consultar_time` e `listar_cargos` na admissão e `consultar_colaborador` no desligamento, via MCP. Um dado inválido gera `RequestInput`. O nó `complementar` encaminha o campo pedido e a resposta ao leitor. A correção preserva os demais dados confirmados.
+1. [A API](esteira/api.py) monta as dependências. As [rotas](esteira/routes/pedidos.py) recebem o corpo validado pelos esquemas Pydantic. [Pedidos](esteira/controllers/pedidos.py) usa o [repositório de sessões](esteira/repositories/pedidos.py) para criar uma sessão por ID e executa o `Runner` da `App`. O consumidor percorre a execução até a pausa ou o fim.
+2. [O agente](esteira/agents/leitor.py) extrai tipo, pessoa, time, cargo e nível. Usa `output_schema=Pedido` e não possui ferramentas de escrita. O ADK pode omitir campos nulos ao validar a saída de um agente. Os campos aceitam ausência no esquema para que o nó seguinte consiga perguntar ao RH.
+3. A [validação](esteira/validators/diretorio.py) usa a consulta ao [diretório MCP](esteira/integrations/diretorio_mcp.py), por meio de `consultar_time` e `listar_cargos` na admissão e `consultar_colaborador` no desligamento. Um dado inválido gera `RequestInput`. O nó `complementar` encaminha o campo pedido e a resposta ao leitor. A correção preserva os demais dados confirmados.
 4. Os nós `admitir` e `desligar` preparam o trabalho de cada sistema. A junção dos quatro ramos antecede a aprovação. Assim, quando o RH recebe uma pendência de gestor, já pode conferir todos os acessos comuns.
 5. A API retoma a execução por uma `FunctionResponse` chamada `adk_request_input`, com o ID da interrupção. A decisão usa um booleano. A aprovação volta ao mesmo conjunto de ramos com um lote menor. A recusa segue diretamente para o fim.
-6. [Auditoria](esteira/auditoria.py) lê os eventos persistidos. A saída estruturada do agente nem sempre chega ao plugin em `event.output`. Por isso o nó de validação registra o pedido no estado. O plugin anexa o pedido e as tentativas HTTP aos eventos. A trilha inclui perguntas, respostas e o gestor responsável pela decisão.
+6. [Auditoria](esteira/observability/auditoria.py) lê os eventos persistidos. A saída estruturada do agente nem sempre chega ao plugin em `event.output`. Por isso o nó de validação registra o pedido no estado. O plugin anexa o pedido e as tentativas HTTP aos eventos. A trilha inclui perguntas, respostas e o gestor responsável pela decisão.
 
 O [desenho de arquitetura](docs/design/architecture.md) detalha as fronteiras. O [PRD](docs/prd/index.md) e o [contrato de verificação](docs/specs/F01-esteira-de-acessos/contract.md) relacionam cada critério ao resultado esperado.
+
+### Organização do repositório
+
+```text
+esteira/              Backend Python que implementa o desafio
+  tests/              Testes próprios do backend
+dados/                Política e diretório fornecidos
+nimbus/               Simuladores, servidor MCP e verificador fornecidos
+testes/               Suíte original dos simuladores
+docs/                 Produto, especificação e arquitetura
+pyproject.toml        Configuração uv e comandos de distribuição
+uv.lock               Versões resolvidas das dependências
+```
+
+A aplicação mantém três processos independentes no ambiente local. O backend roda na porta 8000, o simulador HTTP na 8100 e o diretório MCP na 8765. Os três diretórios fornecidos pelo exercício, `dados/`, `nimbus/` e `testes/`, conservam a estrutura e o conteúdo originais. Dentro do backend, as pastas identificam responsabilidades da aplicação, com o ponto de entrada de composição em `esteira/api.py`. O contrato de entrega exige a API e a execução com uv na raiz, com o Swagger disponível para exploração local.
+
+```text
+esteira/
+  api.py            Composição da aplicação
+  routes/           Transporte HTTP
+  schemas/          Contratos de entrada
+  controllers/      Coordenação dos pedidos
+  validators/       Regras de validação e pendências
+  repositories/     Persistência de sessões
+  serializers/      Projeção das respostas
+  models/           Pedido e acesso
+  policies/         Política de acessos
+  agents/           Leitor Gemini
+  workflows/        Grafo ADK e ramos
+  integrations/     Clientes MCP e HTTP
+  observability/    Auditoria
+  errors/           Exceções do caso de uso
+  tests/            Testes próprios do backend
+```
 
 ## Garantias
 
 | Garantia | Onde conferir | Como funciona |
 | --- | --- | --- |
-| 1. A política escolhe os recursos | [admissao e email_corporativo](esteira/politica.py) | O código une `todos`, `por_time` e `por_nivel` de [politica.json](dados/politica.json) por sistema e recurso. A interseção com `sensiveis` fica reservada. O endereço usa primeiro nome e último sobrenome sem acentos. |
-| 2. Só o gestor libera sensíveis | [consolidar, solicitar_aprovacao e decidir](esteira/fluxo.py) e [Pedidos.responder](esteira/pedidos.py) | A sessão guarda o lote reservado. A pendência identifica o gestor retornado pelo MCP. A API confere o ID na sessão antes de retomar e rejeita o reenvio com 409. O texto do pedido não aprova nada. |
-| 3. Uma mudança por recurso | [Ramo._requisicao e Ramo._conceder](esteira/sistemas.py) | E-mail aceita 409 como conta existente, GitHub usa PUT e o chat reutiliza a mesma Idempotency-Key por pessoa e canal. Na nuvem cada tentativa de POST começa por GET da pessoa. Se o papel já existir, a gravação anterior está confirmada, mesmo após um 504. |
-| 4. Quatro sistemas em paralelo | [criar_ramo, ramos e juntar](esteira/fluxo.py) | O grafo distribui o lote por sistema e o JoinNode aguarda os quatro resultados. Dentro de um ramo, cada recurso é tratado em ordem. A resposta final só ocorre após a junção. |
-| 5. Desligamento completo e restrito à pessoa | [abrangencia](esteira/politica.py) e [Ramo._revogar](esteira/sistemas.py) | O e-mail vem do cadastro ativo. O código verifica todos os times e canais da política, inclusive os sensíveis, e remove só a participação da pessoa. Na nuvem lista as atribuições daquele e-mail e apaga cada ID. |
+| 1. A política escolhe os recursos | [admissao e email_corporativo](esteira/policies/acesso.py) | O código une `todos`, `por_time` e `por_nivel` de [politica.json](dados/politica.json) por sistema e recurso. A interseção com `sensiveis` fica reservada. O endereço usa primeiro nome e último sobrenome sem acentos. |
+| 2. Só o gestor libera sensíveis | [consolidar, solicitar_aprovacao e decidir](esteira/workflows/fluxo.py) e [Pedidos.responder](esteira/controllers/pedidos.py) | A sessão guarda o lote reservado. A pendência identifica o gestor retornado pelo MCP. A API confere o ID na sessão antes de retomar e rejeita o reenvio com 409. O texto do pedido não aprova nada. |
+| 3. Uma mudança por recurso | [Ramo._requisicao e Ramo._conceder](esteira/integrations/sistemas.py) | E-mail aceita 409 como conta existente, GitHub usa PUT e o chat reutiliza a mesma Idempotency-Key por pessoa e canal. Na nuvem cada tentativa de POST começa por GET da pessoa. Se o papel já existir, a gravação anterior está confirmada, mesmo após um 504. |
+| 4. Quatro sistemas em paralelo | [criar_ramo, ramos e juntar](esteira/workflows/fluxo.py) | O grafo distribui o lote por sistema e o JoinNode aguarda os quatro resultados. Dentro de um ramo, cada recurso é tratado em ordem. A resposta final só ocorre após a junção. |
+| 5. Desligamento completo e restrito à pessoa | [abrangencia](esteira/policies/acesso.py) e [Ramo._revogar](esteira/integrations/sistemas.py) | O e-mail vem do cadastro ativo. O código verifica todos os times e canais da política, inclusive os sensíveis, e remove só a participação da pessoa. Na nuvem lista as atribuições daquele e-mail e apaga cada ID. |
 
 Erros de transporte, 408, 429 e erros de servidor geram novas tentativas com espera crescente até dois segundos entre elas. Há limite de 180 segundos por ramo. Falha permanente produz `falhou` com o histórico das tentativas e dos efeitos confirmados. A conciliação na nuvem pressupõe um escritor por vez, como no enunciado. A retomada cobre esperas humanas. Reiniciar em meio às escritas fica fora do contrato.
 

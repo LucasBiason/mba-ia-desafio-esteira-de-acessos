@@ -3,8 +3,8 @@ import asyncio
 import httpx
 import pytest
 
-from esteira.politica import Acesso
-from esteira.sistemas import Ramo
+from esteira.integrations.sistemas import Ramo
+from esteira.models.acesso import Acesso
 
 
 def test_nuvem_reconcilia_timeout_sem_segundo_post():

@@ -8,8 +8,8 @@ from fastapi.testclient import TestClient
 from google.adk.models import BaseLlm, LlmResponse
 from google.genai import types
 
-from esteira.agente import Pedido
 from esteira.api import criar_api
+from esteira.models.pedido import Pedido
 
 
 class ModeloControlado(BaseLlm):

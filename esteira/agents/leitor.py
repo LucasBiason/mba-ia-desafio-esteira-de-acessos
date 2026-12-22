@@ -1,23 +1,11 @@
 """O agente interpreta texto. Seu esquema não expõe acessos ou aprovações."""
 
-from typing import Literal
-
 from google.adk import Agent
 from google.adk.models import BaseLlm
 from google.adk.models.google_llm import Gemini
 from google.genai import types
-from pydantic import BaseModel, ConfigDict
 
-
-class Pedido(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
-    tipo: Literal["admissao", "desligamento"] | None = None
-    pessoa: str | None = None
-    time: str | None = None
-    cargo: str | None = None
-    nivel: str | None = None
-
+from esteira.models.pedido import Pedido
 
 INSTRUCAO = """
 Extraia somente os dados de um pedido de RH escrito em português.

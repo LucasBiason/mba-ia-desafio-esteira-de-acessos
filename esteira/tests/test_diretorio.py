@@ -3,13 +3,16 @@ import os
 
 import pytest
 
-from esteira.agente import Pedido, leitor
-from esteira.diretorio import conferir, respaldado
+from esteira.agents.leitor import leitor
+from esteira.integrations.diretorio_mcp import conferir
+from esteira.models.pedido import Pedido
+from esteira.validators.diretorio import respaldado
 
 
 def test_extracao_sem_autoridade_de_acesso():
     agente = leitor("gemini-3.1-flash-lite")
     assert agente.tools == []
+    assert agente.output_schema is Pedido
     assert set(agente.output_schema.model_fields) == {
         "tipo",
         "pessoa",
@@ -60,6 +63,7 @@ def test_conferencia_mcp(tipo, pessoa, time, cargo, nivel, campo):
         assert resultado.pedido.cargo == "engenheiro-de-software"
         assert resultado.pedido.nivel == "pleno"
         assert resultado.email == "ana.ramos@nimbus.dev"
+        assert resultado.gestor is not None
         assert resultado.gestor["nome"] == "Sofia Arantes"
     else:
         assert resultado.email == "priscila.alencar@nimbus.dev"

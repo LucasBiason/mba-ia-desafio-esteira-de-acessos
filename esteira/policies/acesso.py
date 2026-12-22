@@ -2,17 +2,8 @@
 
 import re
 import unicodedata
-from dataclasses import dataclass
-from typing import Literal
 
-type Sistema = Literal["email", "github", "chat", "nuvem"]
-SISTEMAS: tuple[Sistema, ...] = ("email", "github", "chat", "nuvem")
-
-
-@dataclass(frozen=True, order=True)
-class Acesso:
-    sistema: Sistema
-    recurso: str
+from esteira.models.acesso import Acesso
 
 
 def normalizar(texto: str) -> str:

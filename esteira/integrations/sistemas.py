@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 
 import httpx
 
-from .politica import Acesso, Sistema
+from esteira.models.acesso import Acesso, Sistema
 
 
 class Ramo:
@@ -156,3 +156,16 @@ class Ramo:
         except (httpx.HTTPError, TimeoutError, ValueError, KeyError) as erro:
             falha = type(erro).__name__
         return {"acessos": [asdict(a) for a in self.confirmados], "falha": falha}
+
+
+async def atender(
+    cliente: httpx.AsyncClient,
+    sistema: Sistema,
+    email: str,
+    lote: list[Acesso],
+    desligamento: bool,
+) -> tuple[dict, list[dict]]:
+    """Isole as tentativas de cada ramo, inclusive na retomada do gestor."""
+    ramo = Ramo(cliente, sistema, email)
+    resultado = await ramo.executar(lote, desligamento)
+    return resultado, ramo.chamadas

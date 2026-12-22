@@ -1,40 +1,32 @@
-"""Ponto de entrada HTTP e composição dos componentes locais."""
+"""Composição da API local, do workflow e dos recursos compartilhados."""
 
 import json
 import os
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
+from google.adk import Runner
+from google.adk.apps.app import App
 from google.adk.models import BaseLlm
-from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
-from .auditoria import apresentar, historico
-from .fluxo import criar_fluxo
-from .pedidos import Pedidos, PedidoInexistente, PendenciaInvalida, RespostaIncompativel
-
-
-class Texto(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    texto: str = Field(min_length=1, max_length=8000)
-
-
-class Decisao(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    aprovado: StrictBool
-
-
-class Resposta(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    pendencia_id: str
-    resposta: Texto | Decisao
+from esteira.agents.leitor import leitor
+from esteira.controllers.pedidos import Pedidos
+from esteira.integrations.diretorio_mcp import conferir
+from esteira.integrations.sistemas import atender
+from esteira.observability.auditoria import Auditoria
+from esteira.repositories.pedidos import RepositorioPedidos
+from esteira.routes.pedidos import router
+from esteira.workflows.fluxo import criar_fluxo
 
 
 def criar_api(modelo: BaseLlm | None = None, pasta: Path = Path("var")) -> FastAPI:
     @asynccontextmanager
-    async def lifespan(app: FastAPI):
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         load_dotenv(".env")
         if modelo is None and not (
             os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
@@ -50,52 +42,28 @@ def criar_api(modelo: BaseLlm | None = None, pasta: Path = Path("var")) -> FastA
             base_url=sistemas, timeout=15, trust_env=False
         ) as cliente:
             fluxo = criar_fluxo(
-                modelo or os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-                politica,
-                diretorio,
-                cliente,
+                agente=leitor(
+                    modelo or os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+                ),
+                politica=politica,
+                conferir=partial(conferir, url=diretorio),
+                atender=partial(atender, cliente),
             )
-            app.state.pedidos = Pedidos(fluxo, str(pasta / "pedidos.sqlite3"))
+            aplicacao = App(name="esteira", root_agent=fluxo, plugins=[Auditoria()])
+            repositorio = RepositorioPedidos(
+                banco=str(pasta / "pedidos.sqlite3"),
+                aplicacao=aplicacao.name,
+                usuario="rh",
+            )
+            runner = Runner(app=aplicacao, session_service=repositorio.sessoes)
+            app.state.pedidos = Pedidos(runner, repositorio)
             try:
                 yield
             finally:
-                await app.state.pedidos.runner.close()
+                await runner.close()
 
     api = FastAPI(title="Esteira de acessos da Nimbus", lifespan=lifespan)
-
-    async def obter(pedido_id: str):
-        try:
-            return await api.state.pedidos.obter(pedido_id)
-        except PedidoInexistente:
-            raise HTTPException(404, "Pedido não encontrado.") from None
-
-    @api.post("/pedidos", status_code=201)
-    async def abrir(entrada: Texto):
-        return await api.state.pedidos.abrir(entrada.texto)
-
-    @api.get("/pedidos/{pedido_id}")
-    async def consultar(pedido_id: str):
-        return apresentar(await obter(pedido_id))
-
-    @api.get("/pedidos/{pedido_id}/trilha")
-    async def trilha(pedido_id: str):
-        return historico(await obter(pedido_id))[1]
-
-    @api.post("/pedidos/{pedido_id}/respostas")
-    async def responder(pedido_id: str, entrada: Resposta):
-        try:
-            return await api.state.pedidos.responder(
-                pedido_id, entrada.pendencia_id, entrada.resposta.model_dump()
-            )
-        except PedidoInexistente:
-            raise HTTPException(404, "Pedido não encontrado.") from None
-        except PendenciaInvalida:
-            raise HTTPException(
-                409, "Pendência inexistente ou já respondida."
-            ) from None
-        except RespostaIncompativel:
-            raise HTTPException(422, "Resposta incompatível com a pendência.") from None
-
+    api.include_router(router)
     return api
 
 

@@ -16,7 +16,7 @@ def _item(evento: Event, etapa: str, detalhe: dict) -> dict:
 
 
 class Auditoria(BasePlugin):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(name="auditoria")
 
     async def on_event_callback(self, *, invocation_context, event: Event):
@@ -70,20 +70,3 @@ def historico(sessao: Session) -> tuple[dict | None, list[dict]]:
             trilha.append(_item(evento, etapa, detalhe))
             pendencia = None
     return pendencia, sorted(trilha, key=lambda item: item["horario"])
-
-
-def apresentar(sessao: Session) -> dict:
-    pendencia, _ = historico(sessao)
-    estado = sessao.state
-    pedido = estado.get("pedido", {})
-    acessos = {"criados": [], "revogados": []}
-    destino = "revogados" if pedido.get("tipo") == "desligamento" else "criados"
-    acessos[destino] = estado.get("confirmados", [])
-    situacao = "aguardando_resposta" if pendencia else estado.get("situacao", "falhou")
-    return {
-        "pedido_id": sessao.id,
-        "situacao": situacao,
-        "pendencia": pendencia,
-        "pedido": pedido,
-        "acessos": acessos,
-    }
