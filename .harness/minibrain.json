@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Nimbus",
+    "description": "Esteira de acessos e painel operacional local"
+  },
+  "profile": "hybrid",
+  "stacks": {
+    "backend": {
+      "language": "python",
+      "framework": "fastapi"
+    },
+    "frontend": {
+      "language": "typescript",
+      "framework": "react"
+    }
+  },
+  "skills": [
+    "sdd-codereview",
+    "sdd-delivery",
+    "sdd-design-docs",
+    "sdd-evaluate",
+    "sdd-fix-runner",
+    "sdd-implement",
+    "sdd-prd",
+    "sdd-spec"
+  ],
+  "recommendedGuidelines": [
+    "api-design",
+    "clean-arch",
+    "ddd-tatico",
+    "definition-of-done",
+    "diagram-generation",
+    "fastapi",
+    "playwright",
+    "pytest",
+    "python",
+    "react",
+    "secops",
+    "test-guide",
+    "typescript"
+  ],
+  "guidelines": {
+    "api-design": {
+      "files": {
+        "api-design/GUIDELINE.md": "8f1e8cc5cbe7c5c91c428334637e95cdb2eefd609d82a3a81309f255e731e219",
+        "api-design/references/auth-ratelimit-versioning.md": "ba82158a6fcedae68bfee3eefb37e3a3a791ffc747156023ae483fa6d86f3ea9",
+        "api-design/references/integracao-spec.md": "de6df8c5a58f672a48ad8b6ad94ecd46150f46d789ee913ef4322ee5ceee0cdd",
+        "api-design/references/paginacao-filtragem.md": "19b5454c8f4530ac67bca16f13f0dccab2c099b9b4f57aa824f0e5f9bf103bd9",
+        "api-design/references/recursos-e-metodos.md": "c1a5104c5b3d78430953418f2c854c27c477b734d9e1a84ba4364cf89ccdffba",
+        "api-design/references/respostas-e-erros.md": "5f5eea7a68cb211d37407b677fdd7382bb33a336c853012d4f8bf564bd1e2f30"
+      }
+    },
+    "clean-arch": {
+      "files": {
+        "clean-arch/GUIDELINE.md": "5bb4735a0c95b1236efe458daa3972f7ffb445912436e9203a8a4bc353a659c4"
+      }
+    },
+    "ddd-tatico": {
+      "files": {
+        "ddd-tatico/GUIDELINE.md": "0c9c525d04f6a38147e86d5a63b4ab674401ccba3e21a3f68f23d0be2708b013"
+      }
+    },
+    "definition-of-done": {
+      "files": {
+        "definition-of-done/GUIDELINE.md": "5e7a75b744f3456d5640c81af2a8818581149b3103ff65b6c08bf4b60163668e",
+        "definition-of-done.md": "5e7a75b744f3456d5640c81af2a8818581149b3103ff65b6c08bf4b60163668e"
+      }
+    },
+    "diagram-generation": {
+      "files": {
+        "diagram-generation/GUIDELINE.md": "bfef1c9ea5f3d54adc857422b4c008baa50f3a46ccb66cf8ab4486c1ac5356e0",
+        "diagram-generation/references/c4-model.md": "4980813d8a55c53110df549d5449f5a44ffdd4723943af8b6e9c749e8bfed5c3",
+        "diagram-generation/references/integracao-sdd.md": "06b032e3ea37f3b2add45ee2827731b2142b0d3ecf269c2ff4ff97f32c779e2b",
+        "diagram-generation/references/mermaid-catalog.md": "b3e653af3bd40fc1483e6c625987975cc6a2f7cb97e6b30f11487063504112d2",
+        "diagram-generation/references/quando-diagramar.md": "f95b51b10c3563c558caf1f7b5356dc5a120cd0d1d809345230eac67f5662e4a"
+      }
+    },
+    "fastapi": {
+      "files": {
+        "fastapi/GUIDELINE.md": "e6713711ba7cd4100aaf0681c071e1cc14241e19f6b2d93b25c8d4519862755a",
+        "fastapi/references/service-templates.md": "5db9b035d5efdd14305c98e17712d020287b63c5acff969ce233b37f773f849a",
+        "fastapi/references/toolkit-contract.md": "730ac5d5d3f9742b6773f71e1af961c2ad4f4e90877c1b2d802d6a6365f91c43",
+        "fastapi/scripts/check_layers.py": "e0840fd250789966909a242466a17cfac705b31fa2e103e871e249fefaf2fd6c",
+        "fastapi/templates/service/bootstrap.py.tpl": "53dc6ba59f156b236e8ebc1d649d135d8ee58fd84fdcabd0e813c6c879f6605f",
+        "fastapi/templates/service/controllers/__RESOURCE___controller.py.tpl": "5c6340e7236282cc2726b3322d22133bb0dc22aa2818640c732951885e2f8930",
+        "fastapi/templates/service/main.py.tpl": "31bd17d1b752d9938877bcf74536edd7de20f9fef15fb30507de07e3a9d257d9",
+        "fastapi/templates/service/models/__RESOURCE__.py.tpl": "2041acbbab5d3a054d96047ebb28411f756022bc4b6d4bd26a3a9773b84ef610",
+        "fastapi/templates/service/parameters.py.tpl": "92d8cc09489d9af7ae0ab1e0ccb127fb79ac993f8361e9beae4385c9168fdb10",
+        "fastapi/templates/service/repositories/__RESOURCE___repository.py.tpl": "ddb1ff9e738c9df2c48843b6391b434ec018e65d7c7a322551ef8b6741a20cd5",
+        "fastapi/templates/service/routers/__RESOURCE___router.py.tpl": "468ccaa9fb52dde02ba008610f8c47008212679357081a64c4a8a86b8b526eef",
+        "fastapi/templates/service/schemas/__RESOURCE___create.py.tpl": "308b778b7304688e5440b2d56cba2515335bfe3e47d2ac2f376d82200d928f68",
+        "fastapi/templates/service/schemas/__RESOURCE___read.py.tpl": "815e0483ec4b0ebdcc15b6b3981d7d6bd729459d94b004c8ec7a64446f8152d1",
+        "fastapi/templates/service/schemas/__RESOURCE___update.py.tpl": "52794b9db661d7fa2786a0d0c7a75f4b4e0c209e7aa284e7d2d2f6fa58b8aca8",
+        "fastapi/templates/service/serializers/__RESOURCE___serializer.py.tpl": "0d55088c57086f82820a9982c9c939bede7e4fb8038d0e07a55a2f227b357dc8",
+        "fastapi/templates/service/validators/__RESOURCE___validator.py.tpl": "3fda4c1df5c887d95473a2119a841af08fda6a00f4ebffd8f68a5a8b41fba9cc"
+      }
+    },
+    "playwright": {
+      "files": {
+        "playwright/GUIDELINE.md": "546a3e9eb7e4cfdb05c842d0c6d666dbdde5873bc80e4d150a78968ce6a552fa",
+        "playwright/cli/cli-guide.md": "c6bc2f73fa118c7298b3dba7a9a8ee8a1f4fe73fdf9175e6e14577304a69e2bc",
+        "playwright/cli/references/execucao-browser-real.md": "f2bdecac75298debe464cdbd0363b12b55cfdc7cdb92ba4984aca15cd0e56d5a",
+        "playwright/cli/references/prerequisito-contrato.md": "8695cd06e54437ecb4c763acb5da25d46061d772bf6979e59d13394b6179aaca",
+        "playwright/cli/references/screenshot-por-criterio.md": "ec8ecdc289c5232cf5ed343290da5158252038a282e7f7d3defeead0bac7065e"
+      }
+    },
+    "pytest": {
+      "files": {
+        "pytest/GUIDELINE.md": "faca4df4147923cc308ff3bfa6341b5edad49b9adc00e62bc30399ab6ac2866e"
+      }
+    },
+    "python": {
+      "files": {
+        "python/GUIDELINE.md": "3d3f50bcd761ebeb20fd450338635653fa5e27cc15143cb80dbd65dc93fb650e"
+      }
+    },
+    "react": {
+      "files": {
+        "react/GUIDELINE.md": "559599fde252a4c7a1215e098430c6cd318ed8cfb3537005b728821e69a4c520"
+      }
+    },
+    "secops": {
+      "files": {
+        "secops/GUIDELINE.md": "33c4dc751afa05d80a713b0cb07e37964dfec07cb46d3724e99f68c50a15fd45"
+      }
+    },
+    "test-guide": {
+      "files": {
+        "test-guide/GUIDELINE.md": "c1ee1e59d917e3008f9a200045d408178ccacb0c5fb9a81e9c15e9ee6f1e568a",
+        "test-guide.md": "c1ee1e59d917e3008f9a200045d408178ccacb0c5fb9a81e9c15e9ee6f1e568a"
+      }
+    },
+    "typescript": {
+      "files": {
+        "typescript/GUIDELINE.md": "2756d2e4ae1a82a52fc283155eae2e10b1d58611d392e653b185e65d933a34b0"
+      }
+    }
+  },
+  "skillFiles": {
+    ".agents/skills/sdd-codereview/SKILL.md": "77b9292fba4576d69aa7f8c210cec41303b8adcb6e1c6f42088eb3b99efbc7d1",
+    ".agents/skills/sdd-delivery/SKILL.md": "d39a23ddfc298bf42df5afaba8fb169b82bc4fdc8c4b2d87868badf7c8340d5d",
+    ".agents/skills/sdd-design-docs/SKILL.md": "f39f65b62ce30bd1cdf2475bd2cdeaf911247db8e51dd95912b066d5983241c0",
+    ".agents/skills/sdd-evaluate/SKILL.md": "75d17bd5975335021ee97debab906a4a3f2a0bf080da0d93dff73f58932ebc6e",
+    ".agents/skills/sdd-fix-runner/SKILL.md": "20c3b9582875c941f871a8618ba0b2d0f39e6eeb51f4115e99c21a2a6a63d9f0",
+    ".agents/skills/sdd-implement/SKILL.md": "db791d3e7879b958a133f4d54828ea18042cf21dae9c920655a39c270f76d6d5",
+    ".agents/skills/sdd-prd/SKILL.md": "2ec2cbd03171407bbc779f62d1357e3c8fc4d0239267a8b3b491690108c38d66",
+    ".agents/skills/sdd-spec/SKILL.md": "a1f2d45fee60eb9b4519625316e32b38e3ad87de88af018d13784b68859ec7af",
+    ".claude/skills/sdd-codereview/SKILL.md": "77b9292fba4576d69aa7f8c210cec41303b8adcb6e1c6f42088eb3b99efbc7d1",
+    ".claude/skills/sdd-delivery/SKILL.md": "d39a23ddfc298bf42df5afaba8fb169b82bc4fdc8c4b2d87868badf7c8340d5d",
+    ".claude/skills/sdd-design-docs/SKILL.md": "f39f65b62ce30bd1cdf2475bd2cdeaf911247db8e51dd95912b066d5983241c0",
+    ".claude/skills/sdd-evaluate/SKILL.md": "75d17bd5975335021ee97debab906a4a3f2a0bf080da0d93dff73f58932ebc6e",
+    ".claude/skills/sdd-fix-runner/SKILL.md": "20c3b9582875c941f871a8618ba0b2d0f39e6eeb51f4115e99c21a2a6a63d9f0",
+    ".claude/skills/sdd-implement/SKILL.md": "db791d3e7879b958a133f4d54828ea18042cf21dae9c920655a39c270f76d6d5",
+    ".claude/skills/sdd-prd/SKILL.md": "2ec2cbd03171407bbc779f62d1357e3c8fc4d0239267a8b3b491690108c38d66",
+    ".claude/skills/sdd-spec/SKILL.md": "a1f2d45fee60eb9b4519625316e32b38e3ad87de88af018d13784b68859ec7af",
+    ".gemini/skills/sdd-codereview/SKILL.md": "77b9292fba4576d69aa7f8c210cec41303b8adcb6e1c6f42088eb3b99efbc7d1",
+    ".gemini/skills/sdd-delivery/SKILL.md": "d39a23ddfc298bf42df5afaba8fb169b82bc4fdc8c4b2d87868badf7c8340d5d",
+    ".gemini/skills/sdd-design-docs/SKILL.md": "f39f65b62ce30bd1cdf2475bd2cdeaf911247db8e51dd95912b066d5983241c0",
+    ".gemini/skills/sdd-evaluate/SKILL.md": "75d17bd5975335021ee97debab906a4a3f2a0bf080da0d93dff73f58932ebc6e",
+    ".gemini/skills/sdd-fix-runner/SKILL.md": "20c3b9582875c941f871a8618ba0b2d0f39e6eeb51f4115e99c21a2a6a63d9f0",
+    ".gemini/skills/sdd-implement/SKILL.md": "db791d3e7879b958a133f4d54828ea18042cf21dae9c920655a39c270f76d6d5",
+    ".gemini/skills/sdd-prd/SKILL.md": "2ec2cbd03171407bbc779f62d1357e3c8fc4d0239267a8b3b491690108c38d66",
+    ".gemini/skills/sdd-spec/SKILL.md": "a1f2d45fee60eb9b4519625316e32b38e3ad87de88af018d13784b68859ec7af",
+    ".harness/skills/sdd-codereview/SKILL.md": "520e785035b0bf000c582b5de2cb11699ad66347ab15f9bd92a303ae137b25d5",
+    ".harness/skills/sdd-codereview/evals/evals.json": "b98d4da56827d8c6637081b8495cb3efc4e1c95a4c713f5cc71dbc1682d0f1d1",
+    ".harness/skills/sdd-codereview/references/classificacao-e-report.md": "8526fa8e5dbe1e62e52be87323480e8684029d9389761e306808ef3c2da77f64",
+    ".harness/skills/sdd-codereview/references/dimensoes-review.md": "42389dcc3375f1f49c795eec3919121134bc4f8bb266d6dc8d821f1cd197152a",
+    ".harness/skills/sdd-codereview/references/ia-no-review.md": "2787d72172721dc7ebfe8fe0e0f9bc811c2ee77179ff90f106b5d3ff28221c3f",
+    ".harness/skills/sdd-codereview/references/integracao-harness.md": "452d8ec98ebb08afed74d1c303c777e07eaaeaae666798a69e40edea26749d5b",
+    ".harness/skills/sdd-codereview/references/seguranca-owasp-stride.md": "4467c3407028160a535a7ad20fe782fcb7ad1ed6bf952dd48ebe05ed010a22fb",
+    ".harness/skills/sdd-codereview/references/simplificacao.md": "e33c31ab369d72cb2ba63d0c572beed8e45cf678790b596813c3151b776ada00",
+    ".harness/skills/sdd-delivery/SKILL.md": "39ca8403a2924e2bb12b751d8c3049a9e42649835f1ab7d60eaccb4107fdf982",
+    ".harness/skills/sdd-delivery/evals/evals.json": "35d6ccfc271961222d9837ec60dc9ee845ad6b382aaee593f0bad203cfb11eb6",
+    ".harness/skills/sdd-delivery/references/changelog-release.md": "9fc00623ae37d15872530c213ea63b19bfff8cbbeee7a154b3f5194865f322d9",
+    ".harness/skills/sdd-delivery/references/conventional-commits.md": "07217a19268b3ad811d6a73760ed0eb1bc713377dba5f36d0a8fbeb79d72ecd3",
+    ".harness/skills/sdd-delivery/references/correcao-de-base.md": "b6b09ffeebfff84f7ae3f5ee31c6619ea68092838c1ef2d5ba058b0643154746",
+    ".harness/skills/sdd-delivery/references/fechamento-pos-merge.md": "ae898ea968faff92490792519f91d9d48994dcbed41751a1c307dabff9d6445d",
+    ".harness/skills/sdd-delivery/references/git-flow-branches.md": "cb5a55bf1235b4da398bc518ae8eae11c77f518db1e5282fb9d7b784b25562e7",
+    ".harness/skills/sdd-delivery/references/guardrails-permissao.md": "b1ec8cda9d2e23f1df5f0cb9959fc0ca6af40aea1e8ed1fae4722a42fe21efa4",
+    ".harness/skills/sdd-delivery/references/pr-github-flow.md": "5c67075caa38698210ffd55429e0973eca16ac49afa36725ca236310b508f2ce",
+    ".harness/skills/sdd-delivery/references/progress-tracking.md": "e9892fcbd228d59276b2be5065724ff4b3be81711a19f16ee37da9087f65aa06",
+    ".harness/skills/sdd-delivery/scripts/close_feature.py": "3a5cff655ad5d5beda131af8a12e77eec20822861a86089cd73c846f7857e8e6",
+    ".harness/skills/sdd-delivery/scripts/validate_pr.py": "052a00654eff8553842fc3759ae4246bf072c0f40ee9d7e02dadfcd200bb6f62",
+    ".harness/skills/sdd-delivery/templates/pull-request.md": "24377dfa3375457782edc78b1798636343078da5b970845e9b7fd4bc5635c697",
+    ".harness/skills/sdd-design-docs/SKILL.md": "4f3f89dffb09d3b9cb022cdc5b110ffa8312f325006a85266a8493d84db99b82",
+    ".harness/skills/sdd-design-docs/evals/evals.json": "127b4dc662e07e09963bf030a5f15350a5a7749b02d8e8bbdb69fae66443f463",
+    ".harness/skills/sdd-design-docs/references/adr/adr-template.md": "0b6a3f3aea8fb996178fdfc5492d25decb421902b9f142c6bfce44f6cb5f989c",
+    ".harness/skills/sdd-design-docs/references/adr/decisao-retroativa.md": "70ea8ce1408a3cfdbedf8eefa8a05e3a9c51073b6bfd486ef013b8a88f2e7ad8",
+    ".harness/skills/sdd-design-docs/references/adr/decision-check.md": "ff8169fbaf15dfd913b2476362c218631983ed764c7030e0a1b7e5158f6ee178",
+    ".harness/skills/sdd-design-docs/references/adr/decisions-output.md": "cadac78e0618a598c472ee30e98cb907de70ea7f5b14e40f982b3fd143a85535",
+    ".harness/skills/sdd-design-docs/references/adr/edge-cases.md": "470b07080da4931605fecb203bc310d8a1f5b7e2c5b12701b9b6915ebdec9fa5",
+    ".harness/skills/sdd-design-docs/references/adr/integracao-spec.md": "dac1a967689c61bdacce151a2d03f762cf710f04f70acd375742bc4969d49f9c",
+    ".harness/skills/sdd-design-docs/references/adr/numbering-and-index.md": "7420e4fa1e611969b2af683d35c816ada4bba5ca52b1628529d594ef19036fb4",
+    ".harness/skills/sdd-design-docs/references/adr/quando-adr.md": "35cc69eac50813a694537f761122f0e394b54c537fead35921c8904a94b3c7ba",
+    ".harness/skills/sdd-design-docs/references/adr/status-lifecycle.md": "f623216408750535b25588c55295e4c8486bda275fb1a21d285edd4c5ee26119",
+    ".harness/skills/sdd-design-docs/references/architecture.md": "b7c5d6885377eb268ce78e01afa4ec259b58d2a21690c8e6fd0103ed462f9282",
+    ".harness/skills/sdd-design-docs/references/arquitetura-piramide.md": "4296b5b5c2bc588b8c9e37b2f3984f44d223ac003de602be940eeac6e98061e8",
+    ".harness/skills/sdd-design-docs/references/c4-context-container.md": "81d2b0e2a0f2c0f7cfb34f7ddd7cf35ad7525c9c2cffdd3aa9daca57c83ce1a3",
+    ".harness/skills/sdd-design-docs/references/c4-context.md": "e4b978ad0967121f39d0afe66164f4ceca11360acf2bd2b09e691c1c892aa193",
+    ".harness/skills/sdd-design-docs/references/camadas-fronteiras.md": "8a24f21f45773cc186cf434b53e3253aa447538f6d05d99899d8a5f7c82f9f55",
+    ".harness/skills/sdd-design-docs/references/data-model-entidades.md": "1fd2e54753777bcd930a75fb5375503500a20454f5478de4ad2d0862d9f89b4e",
+    ".harness/skills/sdd-design-docs/references/data-model.md": "6577b7295b42b295ef939c42242e8687d9ef5ecdc2baa51362930e30aefbd308",
+    ".harness/skills/sdd-design-docs/references/decisoes-adr.md": "fce6c7e5ae85f718e62bd94ccdf81eac16e4bafb6497d45ca54f0a46ae3f2ae0",
+    ".harness/skills/sdd-design-docs/references/design-doc-template.md": "fa2d2fb2f2ff1aac5b8cbb859abbf0299b7336d9f2de0039eff6c2ba1dea7af2",
+    ".harness/skills/sdd-design-docs/references/fase-1-preflight.md": "2853ed07853a2e36dba36e89738d6353ddd15193b860fbf04d7c9a15368b33d9",
+    ".harness/skills/sdd-design-docs/references/fase-2-analise-adr.md": "e1a60d50b2a7173e34c057f843d89d8586abc8bfaf6cd613fb22bab41e26ff98",
+    ".harness/skills/sdd-design-docs/references/fase-3-diagramas.md": "c3949d483133f85eebb16210852fc9bed89cb0a011400d58cef382ff27030c0d",
+    ".harness/skills/sdd-design-docs/references/fase-4-documentacao.md": "743bc7770d3ee9a03556d468e94fd256bcb943a8a88937c165ba7b52c797eeb5",
+    ".harness/skills/sdd-design-docs/references/integracao-sdd.md": "a29d3d371f49fe88c3b3c60008a986ec59878411b047aceef73f092e7b64e21c",
+    ".harness/skills/sdd-design-docs/references/quando-gerar.md": "0aeb51653105a107c9eeaed52cee3667383d7f863e06e04341443de1183de73b",
+    ".harness/skills/sdd-evaluate/SKILL.md": "641c587d09c312fb29ce622fa3a89366d706b5abe63cf883fe41a8357042778b",
+    ".harness/skills/sdd-evaluate/evals/evals.json": "9bc9ee3ea7c7e099e55d8222b44fad236c2cb2e14163be59ddd03a0e1c4c2c42",
+    ".harness/skills/sdd-evaluate/references/bdd-acceptance.md": "798fc26aad55ad676d9d079f74e873e92d7c90022798c263013fcc64d7ce909b",
+    ".harness/skills/sdd-evaluate/references/catalogo-erros-dominio.md": "892cd62be22b0a96864334fa477b467ec79a5d18194b43b3e021aee604c31de1",
+    ".harness/skills/sdd-evaluate/references/contract-verification.md": "9d2fac5a3e69568c2d4d60307209ea363f06e38f1b44e0e802d97d2abec13c27",
+    ".harness/skills/sdd-evaluate/references/grader-autocritica.md": "de2cb636cde932dd8aa0398dae6df70ccf1c14b764743dfd70d5b340a666ef40",
+    ".harness/skills/sdd-evaluate/references/navegacao/discovery-por-stack.md": "dc69fae4f370419c1d272274fb2357393734151cfb84f6e8084b3cbba99bfa08",
+    ".harness/skills/sdd-evaluate/references/navegacao/execucao-e-provas.md": "d1acd38fa8350f1c9d343850b97aaeb45d6ef9359756c5fed6fa92d54f1f3831",
+    ".harness/skills/sdd-evaluate/references/navegacao/roles-e-dependency-tree.md": "2f4b5eee90f23aee98d840bcd2d0ee5164aed26ea7505bae9ab7940830f0337e",
+    ".harness/skills/sdd-evaluate/references/playwright-prova.md": "d679527b8f2941bcd52b63e40612b67d2566b5bc2d52358f4b65001b8e0b6a51",
+    ".harness/skills/sdd-evaluate/references/report-format.md": "c7f12371167ca72524e61a81831d9ee3ffe3b327e95e7be5a2d0d0dbeb866f0c",
+    ".harness/skills/sdd-evaluate/references/soft-fail-ambiente.md": "de003506fdf376c96834926e7b62e7462ba0c55dab59c91e4e3eeb148fcf6026",
+    ".harness/skills/sdd-evaluate/references/state-machine-status.md": "39b60f5979e74e8653bc308a14c7a32fd4d8e9b6ef083da13e350e40e811d2f9",
+    ".harness/skills/sdd-evaluate/references/teste-humano-gate.md": "6ee3bef47e06b26e1e8f1c58923bc5456b318f3c8addfe93e7d33a3eecaa5a8f",
+    ".harness/skills/sdd-evaluate/references/testes-e-navegacao.md": "248f21bdf6129801112c54e255a145470ed7a876a9142f154e19f522fa42ec7c",
+    ".harness/skills/sdd-evaluate/references/testes/audit-two-passes.md": "c298e3aa392b24ecfaf0373dd8149f86e9dda95e600d3e9246db312a178a1e7e",
+    ".harness/skills/sdd-evaluate/references/testes/mock-health.md": "5d2865dda1a72e0f46d65049d99c796e6a972ec5a906afb1708bc7577523dc7b",
+    ".harness/skills/sdd-evaluate/references/testes/pyramid.md": "4a2990fa4018b23e7264b4d51c02bdecc78800d39045c21b4a129d8ea7aa7ac4",
+    ".harness/skills/sdd-evaluate/references/testes/worth-not-worth.md": "515687040b879bd65468efbdd9a1b8da3bb73ca3fa5c098b6b640f92c56dee68",
+    ".harness/skills/sdd-evaluate/scripts/evaluation_manifest.py": "1fd94fbb0f8c3c54f8e0c44744f3f8c3f332cb83a0b0f0bf61a130e13b8fa746",
+    ".harness/skills/sdd-fix-runner/SKILL.md": "250014fea8ce07381e14777d2fc18cee6ad48258a7bee7837c752a97d7894c1d",
+    ".harness/skills/sdd-fix-runner/evals/evals.json": "2a3e8344f41080474af8930a1126f7626eb03336e21e3fe44facd8680ee63d0b",
+    ".harness/skills/sdd-fix-runner/references/correcao-estrutural-vs-minima.md": "e47f557d4df8c8031d4af953da27cc39f78741e82add33076d71fd01563b52aa",
+    ".harness/skills/sdd-fix-runner/references/corrigir-e-commitar.md": "f2e5d907c32557690ea80cfa509cc4e845ecfab422091800cf532a2beddfb5dc",
+    ".harness/skills/sdd-fix-runner/references/fase-heal.md": "174ae6f465ba533bed78f7f6667768a0880b2fffbd89f80fddb3493527311eec",
+    ".harness/skills/sdd-fix-runner/references/ler-fails-evidencia.md": "d2ae3d2be6931ba04905fd713cce0facb553d0c72cf3769d4da61f5475c81e00",
+    ".harness/skills/sdd-fix-runner/references/quando-nao-rodar.md": "59ee45e669fce0cb3e7d3de0f1ec7f5f26d166bd2365b256541aa6865b68d2e7",
+    ".harness/skills/sdd-implement/SKILL.md": "bdfcc239e3450580952e46f61bf7663b8df7badadd547441309721c1370b5fa2",
+    ".harness/skills/sdd-implement/evals/evals.json": "fbd4ef8a0f4e9124f5f0daef61506ce2f6ea90d5daa52b62ae6a3ccd4428c001",
+    ".harness/skills/sdd-implement/references/edge-cases.md": "c44256c4cb0d9278f9b77ecf8f2c7f6a330323ebcace8ae532bce4037c5a03de",
+    ".harness/skills/sdd-implement/references/fechamento-fase.md": "9125cb3b759e937e79ebcca71f776fb9d243fd1d9df654f15b3b3216f0bf444d",
+    ".harness/skills/sdd-implement/references/janela-de-contexto.md": "0a2ad65111cb66f8df3c89e5d0c94e132b7bce36c88249d6734b93606a07d52e",
+    ".harness/skills/sdd-implement/references/overrides.md": "16d2cb236d0fef84728fff4270191f735fa82c184fbe52203be182b6ef07c026",
+    ".harness/skills/sdd-implement/references/preflight.md": "6fab66d5feb83772e7e185585d0c100d4835c6b5824a6fdbaf5b6dd90c40e45f",
+    ".harness/skills/sdd-implement/references/progress-file.md": "ae556831f2bd4d801437379e0b8b4847f1b6a220d1972e0fec6abcf51281d12c",
+    ".harness/skills/sdd-implement/references/seguranca-no-implement.md": "3119080b10fe194e25de24ba43ea21501056cf17ba146e8397cbdf58e60c8061",
+    ".harness/skills/sdd-implement/references/si-loop.md": "59a6d105591722434eb3781a51dba8f6b5fe911133dca91a3b88a3078cc59481",
+    ".harness/skills/sdd-implement/references/step-1-resolve-input.md": "e86cbdab3dbd60ce0a1f33ec76d7a428bf52b2a7f1d3ef9c0f49ffb925265e96",
+    ".harness/skills/sdd-implement/references/step-2-load-context.md": "6e0f5952895ce0764ccb9d16c451314e4c5ab7595a8354565d07092139306e3d",
+    ".harness/skills/sdd-implement/references/step-3-apply-overrides.md": "9ebe11ba67df8259aaaf0726518fe6adeafb579c2b1a63ce576ef93990f5a7f3",
+    ".harness/skills/sdd-implement/references/step-4-preflight-dependency.md": "4c8cb79878949aa96f4a370f986989757be67945682bfe181fb96dd9254e06a3",
+    ".harness/skills/sdd-implement/references/step-5-execute-phases.md": "cf9ece42ce8d5179047a8c266b4e2c6a50909de0a8506552d59103bff10857e0",
+    ".harness/skills/sdd-implement/references/step-6-final-verification.md": "28dbd988379984aba89a5fa96c388a36f22f08883e23bfd94fcacaa26a114a57",
+    ".harness/skills/sdd-implement/references/step-7-final-report.md": "7cfb8ccfcecb9826d6aba17e769ae089f9adad8f207b0743339427289e1af217",
+    ".harness/skills/sdd-implement/references/task-list.md": "2574d739c0109511160faea1614d95391aa3cff112543464119cd1bc6818b9ea",
+    ".harness/skills/sdd-prd/SKILL.md": "5c2d625f84d91a6188d6c4f38f2d2139d572e63a55723ccea74c2982571d3dda",
+    ".harness/skills/sdd-prd/evals/evals.json": "e2e87a1f65f4ffc1e5c329b38f27f8cfc8d654d5bb463bc04c86ea32c337cb1b",
+    ".harness/skills/sdd-prd/references/adr-candidatos-regras.md": "801934150d713176e360011f16324beaff19387c5a083a78d0ba69c4d29fff93",
+    ".harness/skills/sdd-prd/references/api-design-prd.md": "caad569531834c5ca93a847ab7bb048f31d2b4b7b6fa155459fabe37969fa1ce",
+    ".harness/skills/sdd-prd/references/decisions-gate-curadoria.md": "24f6f8f0611e888b263f3cb400e33ab77fae7ea4f1c571ec1019606f28de85b8",
+    ".harness/skills/sdd-prd/references/dependency-graph-waves.md": "bee14af8ae795358e900ad163e8dfcb206f4e124be7fe27040af81d590dd8fa9",
+    ".harness/skills/sdd-prd/references/fase-1-entendimento.md": "ce76456781b124b11c5fad53d1fde1912370078a66f49ac3d716263ed4ebadae",
+    ".harness/skills/sdd-prd/references/fase-2-entrevista.md": "9c6b840a4a74de3420fe6d73c5ba9ad0dc37b47b12da032ebbd000ce51f3a684",
+    ".harness/skills/sdd-prd/references/fase-3-construcao-prd.md": "fe634076e1a7800ef122e9c6d04c21c746d1bb9d93ad6a13ee6b309d41305bc9",
+    ".harness/skills/sdd-prd/references/fase-4-validacao.md": "bb288a28cc313e55a6771aaf99b7597206675e31d3967603e9d9335d5226c93c",
+    ".harness/skills/sdd-prd/references/fase-5-salvar.md": "c57e1ec528c3f6bed78273bfb76753cea1ae6ce0da8afd1058c92e22d9533b83",
+    ".harness/skills/sdd-prd/references/modo-brownfield-instalando.md": "cf6a2e9b7163243eb708ece3b78161b77e9a97440dfa80e35c4d8c8c7aa2851e",
+    ".harness/skills/sdd-prd/references/modo-brownfield-ja-sdd.md": "fe0ed69d969124d8b651402ead3a9bfeda14bec89159b41e592213a2845d7381",
+    ".harness/skills/sdd-prd/references/modo-greenfield.md": "662bb2bf0af5be9624537c17c33f55c6e3104f32b2fda4c0044ea8fbfcbe4d70",
+    ".harness/skills/sdd-prd/references/observabilidade-otel.md": "7164968d7e76843c0ae5117471b5ae3384724bf7168d847e0a99e0a6b723825d",
+    ".harness/skills/sdd-prd/references/pesquisa-fundamentada.md": "0a7e2d2b8aeb676c4d599858c40f9b82cd8fcabfa367241e166ab3367c783260",
+    ".harness/skills/sdd-prd/references/piramide-arquitetura.md": "53400644da333f9f5bb4d55fa2f295ec73adc2f8551957961d4a7e864b79dd70",
+    ".harness/skills/sdd-prd/references/privacidade-lgpd.md": "c7b292ca1c6882bfd1abd419d73c1a738f5d70e59ffd8484a852ecb950f99d8c",
+    ".harness/skills/sdd-prd/references/seguranca-owasp.md": "98d51c1b3688678f81b3a9b26f90fa02b7fd3399adae0605409e7456f2f12cc5",
+    ".harness/skills/sdd-prd/scripts/validate_prd.py": "c116664e2f305f2e5b08efa97368e53dfefc290237ec36c7109254f5b0d01136",
+    ".harness/skills/sdd-prd/templates/feature.md": "795e0875aa94d67608a576be3709445730269830ab9f1400fd173db12098caf7",
+    ".harness/skills/sdd-prd/templates/index.md": "a91544579186d4fa77fbe303b97acf34d74cc447ab65a4b0ece1204e9b4aafca",
+    ".harness/skills/sdd-prd/templates/nfr.md": "22ba5eb361c09fe4fa531373a812820696ed39ed6276e281888cff302fd0fa4c",
+    ".harness/skills/sdd-spec/SKILL.md": "b1c000f12f023a42bbf4d806025dddbbe0241b023ab6277c9eb0fe312da59e05",
+    ".harness/skills/sdd-spec/evals/evals.json": "668c215188a1814ead0407b36c6f7659157203bb8cdd6031d208f730bfc26c09",
+    ".harness/skills/sdd-spec/references/batch-mode.md": "671f97c9208cb4ee883ed1eb4084ed5798c67b7a8c021f18f1f75952a4702547",
+    ".harness/skills/sdd-spec/references/cerimonia-lean-full.md": "8df4ff527517309c844bb7edf87eb2c8781f5d81e5e316d08d1445850d425296",
+    ".harness/skills/sdd-spec/references/codebase-pattern-discovery.md": "dc8c4678e73c4b805de97533538aff2d802dcc04a067b19fa1cd90086c3a30d5",
+    ".harness/skills/sdd-spec/references/consequencias-rf.md": "edfba455c62dc20f51abfea357cf951280b1e01ebe9e6c61d2865f7f8934a26c",
+    ".harness/skills/sdd-spec/references/contract-writer.md": "603b8c3d1f2e1d0128431edc620f0611b263a83d8469b2806ec4c3e0a620496d",
+    ".harness/skills/sdd-spec/references/contract-writer/contract-format.md": "ae3579639bb137e7b239426bf2136e05bf6e1026356a693425caaf5bf473999c",
+    ".harness/skills/sdd-spec/references/contract-writer/derivar-do-spec.md": "e49da0577d3b9f725e7ec610554fb01787f18c4631cc2cfc1ac676de6936925d",
+    ".harness/skills/sdd-spec/references/contract-writer/edge-cases.md": "d744e54d8d17925c8c24579bcf5675b009f4151af2c57522538ee7671e6081ee",
+    ".harness/skills/sdd-spec/references/contract-writer/integracao-harness.md": "0111dc004623bd209130339a1ec0e73baed598b8f875d2184b6865c30d42e6b0",
+    ".harness/skills/sdd-spec/references/contract-writer/item-ids-cobertura.md": "69545258dd071053adc859dfbc36b5cdd390b47182c93936c3aec4a726c825a5",
+    ".harness/skills/sdd-spec/references/edge-cases.md": "819796f778c7812eb759dfb138dd62d7b1389ce88683b9634b44b2ac896bc8a1",
+    ".harness/skills/sdd-spec/references/mapeamento-prd-spec.md": "6626197bd827f36e3f9065a9cf4f457266b2971883ebf411fe53f01e0cdfc8cb",
+    ".harness/skills/sdd-spec/references/plan-md.md": "b49cbaec093eb34a550895bdb649079754bb1921d0cdb5ac14cf5958ff52c7a9",
+    ".harness/skills/sdd-spec/references/plan-phase-4-blocos.md": "01724ea848d778be3ee74e519f8cee5433a44701aadd59fbbd7c2214d8163d81",
+    ".harness/skills/sdd-spec/references/seguranca-no-spec.md": "98947c697d872e1eb25fb95695122d12a59bd430a485045e432a6556b993483c",
+    ".harness/skills/sdd-spec/references/spec-md-7-secoes.md": "81ccdd1cdc3dc785b04d52879d47c5864aa19b01e9eb65a54781a0246d10db0e",
+    ".harness/skills/sdd-spec/references/specs-transversais.md": "ffcb9c83c37d40b45926f3222e82a8c91ec9fc2974716827afeceb93faf210f5",
+    ".harness/skills/sdd-spec/references/step-1-resolve-input.md": "f96ac9cb2ee26603ad1b75544a6c118a24bc5c62fc599622a28b9206ccf6cd3f",
+    ".harness/skills/sdd-spec/references/step-2-interview.md": "f29681e15eba4e39d39f7e54f1278f8c906f6c96d76c31575ca792eef20a5bf5",
+    ".harness/skills/sdd-spec/references/step-3-summary-assumptions.md": "ebd5e1fee96b15aa56b20521b9d21c3acb3e719ef845e7f06c0809bc3cb05b0f",
+    ".harness/skills/sdd-spec/references/step-4-generate-documents.md": "0697ca671ee4f4d6c80fed5ea2cd1f2f78112b8d65535dc8c2f6fc2906fbf6cd",
+    ".harness/skills/sdd-spec/references/step-5-validate-save.md": "1931d87de1b6cb87640b7cf6067d0ab9dd1545c8f2356ad606d5bad79dfac2e3",
+    ".harness/skills/sdd-spec/references/step-6-output.md": "7c94edb13d3651e603824af7673f0b7bf76cf81c9d6b4009c8192158815db665",
+    ".harness/skills/sdd-spec/scripts/lint_spec.py": "758dc4d272ba53ae8d55955ce0d163adf69a6f7c47ec3333a8647497f84c244a",
+    ".harness/skills/sdd-spec/scripts/spec_structure.py": "16ac5cc1a94fe52c882165125f308dff95bff5eea4036b94d10e2f299310e55f",
+    ".harness/skills/sdd-spec/templates/contract.md": "ef496eb29615a2b51f1e2593b4fe30d0e73f70647d8f400b6f463a6cac35a1fe",
+    ".harness/skills/sdd-spec/templates/library-refs.md": "1c44422b8cd57f0f4119df52ec309ba02d503a2d4f8a91448ccd80b4a13861f6",
+    ".harness/skills/sdd-spec/templates/plan.md": "f17cbc8437f58bf39ff87f938f2619a295266a43d524485eddd68ee0ce38d7b3",
+    ".harness/skills/sdd-spec/templates/spec.md": "f4a6c67bb348355d1805f1d2c671db1843e9aa8a076e43b7ff3a937dc66c6da6"
+  },
+  "retainedSkillFiles": [],
+  "untrackedRetiredSkills": []
+}

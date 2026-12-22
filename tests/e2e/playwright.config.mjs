@@ -1,16 +1,13 @@
 import { defineConfig } from "@playwright/test";
 import { mkdirSync, mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repository = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const localRuns = fileURLToPath(new URL("../evidencias/execucoes/", import.meta.url));
+mkdirSync(localRuns, { recursive: true });
 const destination = resolve(
-  process.env.NIMBUS_QA_EVIDENCIAS ?? mkdtempSync(join(tmpdir(), "nimbus-qa-")),
+  process.env.NIMBUS_QA_EVIDENCIAS ?? mkdtempSync(join(localRuns, "qa-")),
 );
-if (destination === repository || destination.startsWith(repository + "/")) {
-  throw new Error("Escolha um diretório de evidências externo ao repositório.");
-}
 mkdirSync(destination, { recursive: true });
 
 export default defineConfig({

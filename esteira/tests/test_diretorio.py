@@ -55,7 +55,13 @@ def test_extracao_sem_autoridade_de_acesso():
 def test_conferencia_mcp(tipo, pessoa, time, cargo, nivel, campo):
     pedido = Pedido(tipo=tipo, pessoa=pessoa, time=time, cargo=cargo, nivel=nivel)
     texto = " ".join(filter(None, (tipo, pessoa, time, cargo, nivel)))
-    resultado = asyncio.run(conferir(pedido, texto, "http://127.0.0.1:8765/mcp"))
+    resultado = asyncio.run(
+        conferir(
+            pedido,
+            texto,
+            os.getenv("NIMBUS_DIRETORIO_URL", "http://127.0.0.1:8765/mcp"),
+        )
+    )
     assert resultado.campo == campo
     if campo:
         assert resultado.email is None

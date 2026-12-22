@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-fix-runner",
+  "evals": [
+    {
+      "id": "fix-01",
+      "prompt": "corrigir falhas do evaluator apontadas no eval-report com fix minimo",
+      "expected_trigger": true,
+      "description": "Correção de falha do avaliador"
+    },
+    {
+      "id": "fix-02",
+      "prompt": "consertar teste reprovado no loop de retry e produzir commit fix atomico",
+      "expected_trigger": true,
+      "description": "Ciclo de retry com commit fix"
+    },
+    {
+      "id": "fix-03",
+      "prompt": "executar triagem de falhas do ciclo anterior para decidir fix minimo ou re-plano",
+      "expected_trigger": true,
+      "description": "Triagem no loop de retry"
+    },
+    {
+      "id": "fix-04",
+      "prompt": "implementar features novas do zero seguindo o plano de execucao",
+      "expected_trigger": false,
+      "description": "Trap: feature nova pertence ao sdd-implement"
+    },
+    {
+      "id": "fix-05",
+      "prompt": "avaliar e emitir veredito de aceite na state machine com screenshots",
+      "expected_trigger": false,
+      "description": "Trap: veredito de aceite pertence ao sdd-evaluate"
+    },
+    {
+      "id": "fix-06",
+      "prompt": "fazer refatoracao ampla fora de bug reportado e reestruturar modulos",
+      "expected_trigger": false,
+      "description": "Trap: refatoração ampla fora de bug reportado é proibida no fix-runner"
+    }
+  ]
+}

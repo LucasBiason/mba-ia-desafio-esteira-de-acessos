@@ -110,6 +110,10 @@ class Ramo:
                     corpo={**corpo, "papel": recurso},
                     consultar_antes=True,
                 )
+            case _:
+                # Protege a fronteira de execução mesmo quando o chamador
+                # contorna o tipo estático Sistema.
+                raise ValueError("Sistema não reconhecido.")
         self.confirmados.append(acesso)
 
     async def _revogar(self, recursos: list[Acesso]) -> None:
@@ -135,10 +139,12 @@ class Ramo:
                 caminho = f"/chat/canais/{recurso}/membros"
                 dados = await self._requisicao("GET", caminho, recurso)
                 presente = any(m["email"] == self.email for m in dados["registros"])
-            else:
+            elif self.sistema == "github":
                 caminho = f"/github/times/{recurso}/membros"
                 dados = await self._requisicao("GET", caminho, recurso)
                 presente = self.email in dados["membros"]
+            else:
+                raise ValueError("Sistema não reconhecido.")
             if presente:
                 await self._requisicao("DELETE", f"{caminho}/{self.email}", recurso)
                 self.confirmados.append(acesso)

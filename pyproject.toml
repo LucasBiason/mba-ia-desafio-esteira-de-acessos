@@ -17,6 +17,9 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
 
 [project.scripts]
@@ -35,3 +38,14 @@ wheel-exclude = ["esteira/tests/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["testes", "esteira/tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.coverage.run]
+source = ["esteira"]
+branch = true
+omit = ["*/esteira/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+fail_under = 100

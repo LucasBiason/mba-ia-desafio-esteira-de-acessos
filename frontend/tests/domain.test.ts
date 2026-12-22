@@ -29,3 +29,8 @@ it("só permite identificadores sem segmentos ou parâmetros extras", () => {
     expect(() => orderPath(value)).toThrow(/ID/);
   }
 });
+
+it("representa uma pessoa sem conta ou outros recursos", () => {
+  expect(accountResources({email: false, times_github: [], canais: [], papeis_nuvem: []})).toEqual([]);
+  expect(describe("junior")).toBe("Júnior");
+});

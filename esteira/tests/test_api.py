@@ -5,26 +5,13 @@ import os
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from google.adk.models import BaseLlm, LlmResponse
-from google.genai import types
 
 from esteira.api import criar_api
 from esteira.models.pedido import Pedido
 
 
-class ModeloControlado(BaseLlm):
-    model: str = "teste"
-    extracoes: list[Pedido]
-
-    async def generate_content_async(self, llm_request, stream=False):
-        valor = self.extracoes.pop(0).model_dump_json()
-        yield LlmResponse(
-            content=types.Content(role="model", parts=[types.Part(text=valor)])
-        )
-
-
-def test_pedido_inexistente_e_corpos_invalidos(tmp_path):
-    with TestClient(criar_api(ModeloControlado(extracoes=[]), tmp_path)) as api:
+def test_pedido_inexistente_e_corpos_invalidos(tmp_path, modelo_controlado):
+    with TestClient(criar_api(modelo_controlado([]), tmp_path)) as api:
         assert api.get("/pedidos/ausente").status_code == 404
         assert api.get("/pedidos/ausente/trilha").status_code == 404
         resposta = {"pendencia_id": "x", "resposta": {"aprovado": True}}
@@ -36,20 +23,16 @@ def test_pedido_inexistente_e_corpos_invalidos(tmp_path):
         )
 
 
-def test_retomada_rh_sem_escritas(tmp_path):
+def test_retomada_rh_sem_escritas(tmp_path, modelo_controlado):
     incompleto = Pedido(tipo="admissao", pessoa=None, time=None, cargo=None, nivel=None)
-    with TestClient(
-        criar_api(ModeloControlado(extracoes=[incompleto]), tmp_path)
-    ) as api:
+    with TestClient(criar_api(modelo_controlado([incompleto]), tmp_path)) as api:
         resposta = api.post("/pedidos", json={"texto": "Preciso de uma admissão"})
         assert resposta.status_code == 201
         resultado = resposta.json()
         assert resultado["situacao"] == "aguardando_resposta", resultado
         assert resultado["pendencia"]["tipo"] == "dado_faltante"
         assert resultado["acessos"] == {"criados": [], "revogados": []}
-    with TestClient(
-        criar_api(ModeloControlado(extracoes=[incompleto]), tmp_path)
-    ) as api:
+    with TestClient(criar_api(modelo_controlado([incompleto]), tmp_path)) as api:
         url = f"/pedidos/{resultado['pedido_id']}"
         assert api.get(url).json() == resultado
         dados = {
@@ -75,7 +58,7 @@ def test_retomada_rh_sem_escritas(tmp_path):
     not os.getenv("TESTAR_NIMBUS"), reason="Exige simuladores dedicados"
 )
 @pytest.mark.parametrize("aprovar", [True, False])
-def test_aprovacao_em_duas_instancias(tmp_path, aprovar):
+def test_aprovacao_em_duas_instancias(tmp_path, aprovar, modelo_controlado):
     nome = "Aline Silva" if aprovar else "Alice Souza"
     pedido = Pedido(
         tipo="admissao",
@@ -85,7 +68,7 @@ def test_aprovacao_em_duas_instancias(tmp_path, aprovar):
         nivel="sênior",
     )
     sistemas = os.getenv("NIMBUS_SISTEMAS_URL", "http://127.0.0.1:8100")
-    with TestClient(criar_api(ModeloControlado(extracoes=[pedido]), tmp_path)) as api:
+    with TestClient(criar_api(modelo_controlado([pedido]), tmp_path)) as api:
         texto = (
             f"Admissão de {nome}, engenheira de software sênior do time de Plataforma."
         )
@@ -99,7 +82,7 @@ def test_aprovacao_em_duas_instancias(tmp_path, aprovar):
             a["recurso"] not in ("infraestrutura", "deploy-producao")
             for a in resultado["acessos"]["criados"]
         )
-    with TestClient(criar_api(ModeloControlado(extracoes=[]), tmp_path)) as api:
+    with TestClient(criar_api(modelo_controlado([]), tmp_path)) as api:
         assert api.get(url).json() == resultado
         assert api.get(url + "/trilha").json() == antes
         dados = {

@@ -79,7 +79,7 @@ export function Simulators({ processing }: { processing: boolean }) {
           <Button variant="destructive" disabled={disabled} onClick={() => dialog.current?.showModal()}>Restaurar simuladores</Button>
           <dialog ref={dialog} aria-labelledby="confirm-title" aria-describedby="confirm-note">
             <h2 id="confirm-title"><TriangleAlert aria-hidden />Restaurar simuladores?</h2>
-            <p id="confirm-note">Os acessos de teste serão substituídos pelos dados iniciais. O registro e as falhas serão apagados.</p>
+            <p id="confirm-note">Os acessos de teste serão substituídos pelos dados iniciais. O registro e as falhas serão apagados. Conclua ou abandone os pedidos pendentes antes de restaurar. Após a restauração, crie um novo pedido.</p>
             <div className="actions">
               <Button variant="outline" onClick={() => dialog.current?.close()}>Cancelar</Button>
               <Button variant="destructive" disabled={disabled} onClick={() => { dialog.current?.close(); void apply(undefined, true); }}>Confirmar restauração</Button>

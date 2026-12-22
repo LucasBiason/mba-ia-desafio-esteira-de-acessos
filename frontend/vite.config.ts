@@ -36,5 +36,14 @@ export default defineConfig({
   plugins: [react()],
   server: local,
   preview: local,
-  test: { environment: "jsdom", restoreMocks: true },
+  test: {
+    environment: "jsdom",
+    restoreMocks: true,
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      reporter: ["text", "json", "html"],
+      thresholds: { lines: 100, branches: 100, functions: 100, statements: 100, perFile: true },
+    },
+  },
 });

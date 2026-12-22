@@ -60,7 +60,7 @@ class Pedidos:
                     erro_fluxo = True
             if erro_fluxo:
                 raise RuntimeError("Falha no fluxo do ADK.")
-        except Exception as erro:
+        except Exception as erro:  # noqa: BLE001 — Fronteira de erros do Runner ADK.
             # Não persista o texto de exceções de provedores ou credenciais.
             detalhe: dict[str, str | int] = {"erro": type(erro).__name__}
             codigo = getattr(erro, "code", None)
