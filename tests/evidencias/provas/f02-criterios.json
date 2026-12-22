@@ -1,0 +1,80 @@
+{
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
+  "source": "Avaliação independente do painel integrado em clone limpo da revisão indicada. Aceite humano pendente.",
+  "results": [
+    {
+      "criterion": "F02-AC01",
+      "test": "E2E-PAINEL-01",
+      "status": "passed",
+      "observed": "Sete exemplos selecionados sem criação. Texto editado e envio explícito produziram um POST 201."
+    },
+    {
+      "criterion": "F02-AC02",
+      "test": "E2E-PAINEL-02",
+      "status": "passed",
+      "observed": "Carla terminou com oito acessos. O GET por ID reproduziu a resposta e o verificador de Risco aceitou o perfil."
+    },
+    {
+      "criterion": "F02-AC03",
+      "test": "E2E-PAINEL-03",
+      "status": "passed",
+      "observed": "Rodrigo ficou sem acessos nas duas pausas, com IDs distintos. A resposta Dados concluiu o pedido."
+    },
+    {
+      "criterion": "F02-AC04",
+      "test": "E2E-PAINEL-04",
+      "status": "passed",
+      "observed": "Sofia apareceu na pendência. Beatriz manteve os oito comuns após recusa. Tiago preservou pendência e trilha ao reiniciar a API, chegou a dez acessos e a repetição recebeu 409 sem nova escrita."
+    },
+    {
+      "criterion": "F02-AC05",
+      "test": "E2E-PAINEL-05",
+      "status": "passed",
+      "observed": "A decisão de Tiago antecedeu as duas escritas sensíveis. A trilha mostrou a aprovação e a consulta do simulador exibiu deploy-producao."
+    },
+    {
+      "criterion": "F02-AC06",
+      "test": "E2E-PAINEL-06",
+      "status": "passed",
+      "observed": "Renata terminou com três 503 de chat e um 504 com gravação na nuvem. O verificador aceitou o perfil e nenhum efeito foi duplicado. Falhas desativadas antes de Marcos."
+    },
+    {
+      "criterion": "F02-AC07",
+      "test": "E2E-PAINEL-07",
+      "status": "passed",
+      "observed": "Marcos perdeu nove acessos sem alterar Priscila, que depois perdeu oito após dois 503 no e-mail. Ambos os verificadores de desligamento passaram."
+    },
+    {
+      "criterion": "F02-AC08",
+      "test": "UI-PAINEL-08",
+      "status": "passed",
+      "observed": "Durante o envio o botão ficou bloqueado e houve um POST. A consulta desconhecida retornou 404 com alerta. Após interrupção da rede a consulta foi recuperada."
+    },
+    {
+      "criterion": "F02-AC09",
+      "test": "UI-PAINEL-09",
+      "status": "passed",
+      "observed": "Teclado alcançou os campos e as decisões em 390 e 1440 px. O estado de Tiago ficou visível sem exceder a largura de 390 px."
+    },
+    {
+      "criterion": "F02-SEC01",
+      "test": "UI-PAINEL-10",
+      "status": "passed",
+      "observed": "As oito jornadas principais verificaram a origem e os cabeçalhos do navegador. Bundle conferido pelo SHA-256 da execução, com os dois prefixos esperados e sem marcadores da chave Google."
+    },
+    {
+      "criterion": "F02-SEC02",
+      "test": "UI-PAINEL-11",
+      "status": "passed",
+      "observed": "Cancelar gerou zero restaurações. Confirmar gerou uma. O estado inicial de Marcos voltou, Daniela ficou sem acessos e seu pedido persistiu com o mesmo ID."
+    }
+  ],
+  "integration": [
+    {
+      "id": "X01",
+      "feature": "F02",
+      "status": "passed",
+      "observed": "Retomada de Tiago pelo painel após reinício apenas da API. O mesmo ID e a trilha persistiram e as duas escritas sensíveis sucederam a aprovação."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "revision": "4fbfb1144b1cbad1f7f16e66311c829ac80f2246",
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
   "playwright": {
-    "startTime": "2026-12-22T14:20:31.105Z",
-    "duration": 126548.341,
+    "startTime": "2026-12-22T15:27:35.069Z",
+    "duration": 123893.422,
     "expected": 9,
     "skipped": 0,
     "unexpected": 0,
@@ -11,9 +11,9 @@
   "chamadas_simuladores": 105,
   "duplicacoes": 0,
   "pedidos": 8,
-  "consultas_mcp": 15,
+  "consultas_mcp": 14,
   "capturas": 23,
   "bundle_sha256": {
-    "index-Bm9CNUOZ.js": "7ac7e18dbceb5366375f701202f3375030de0911022e4bfd385507b9f8f8cb8a"
+    "index-BmHUAYFZ.js": "164fff3863db7d3615e8394b5f1f71393d5eadc80c916ff3956e271b0aa221b0"
   }
 }

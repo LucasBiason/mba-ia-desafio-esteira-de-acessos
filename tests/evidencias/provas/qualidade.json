@@ -1,0 +1,87 @@
+{
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
+  "commands": {
+    "starter": "make test-oficial",
+    "backend": "make test-backend",
+    "frontend": "make test-frontend",
+    "gate": "make gates",
+    "integration": "NIMBUS_QA_ISOLADO=1 NIMBUS_SISTEMAS_URL=<url-http-local> NIMBUS_DIRETORIO_URL=<url-mcp-local> make -C esteira test-integracao"
+  },
+  "starter": {
+    "passed": 10,
+    "failed": 0
+  },
+  "backend": {
+    "passed": 58,
+    "integration_passed": 9,
+    "failed": 0,
+    "statements": {
+      "covered": 525,
+      "total": 525
+    },
+    "branches": {
+      "covered": 112,
+      "total": 112
+    }
+  },
+  "frontend": {
+    "passed": 43,
+    "failed": 0,
+    "statements": {
+      "covered": 265,
+      "total": 265
+    },
+    "branches": {
+      "covered": 189,
+      "total": 189
+    },
+    "functions": {
+      "covered": 103,
+      "total": 103
+    },
+    "lines": {
+      "covered": 214,
+      "total": 214
+    }
+  },
+  "gate": {
+    "status": "passed",
+    "checks": [
+      "starter idêntico",
+      "PRD",
+      "F01 spec e plano",
+      "F02 spec e plano",
+      "limites de camadas (36 arquivos)",
+      "Ruff",
+      "ty",
+      "10 testes oficiais",
+      "58 testes e cobertura Python",
+      "ESLint",
+      "TypeScript e Vite build",
+      "43 testes e cobertura Vitest",
+      "Docker Compose config",
+      "build wheel",
+      "instrução do agente no wheel"
+    ]
+  },
+  "coverage_scope": "Código próprio de produção em esteira/ e frontend/src/. As integrações de rede são executadas em uma suíte separada; as pastas do starter são protegidas.",
+  "warnings": "Os testes reportaram avisos de depreciação nas dependências ADK, Starlette e AnyIO. O uv build recomenda delimitar a versão do seu backend de build.",
+  "independent": {
+    "python_integration_all": 77,
+    "official_criteria_passed": 27,
+    "official_criteria_total": 27,
+    "additional_criteria_passed": 5,
+    "additional_criteria_total": 5,
+    "panel_criteria_passed": 11,
+    "panel_criteria_total": 11,
+    "cross_feature_integration": "X01 passed",
+    "playwright_passed": 9,
+    "playwright_total": 9,
+    "verifiers_passed": 11,
+    "verifiers_total": 11,
+    "public_steps_passed": 12,
+    "public_steps_total": 12,
+    "local_score": 10.0,
+    "human_acceptance": "pending"
+  }
+}

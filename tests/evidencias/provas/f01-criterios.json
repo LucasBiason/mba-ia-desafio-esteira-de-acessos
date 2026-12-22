@@ -1,6 +1,6 @@
 {
-  "revision": "02401862c084b882aed809badfca535331a4e83e",
-  "source": "Avaliação independente F01. Código Python, manifesto e lock coincidentes na revisão de execução E2E 4fbfb11.",
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
+  "source": "Juiz independente em clone limpo da revisão indicada: 27 critérios públicos e 5 controles adicionais. Aceite humano pendente.",
   "results": [
     {
       "criterion": "F01-AC01",
@@ -102,7 +102,7 @@
       "criterion": "F01-AC17",
       "test": "E2E-NIMBUS-17",
       "status": "passed",
-      "observed": "A admissão de Renata concluiu após três 503 no chat e um 504 com efeito criado na nuvem. Verificador saiu 0."
+      "observed": "A admissão de Renata concluiu após três 503 no chat e um 504 com efeito criado na nuvem. Verificador saiu 0. A rodada inicial parou antes da extração por ServerError 503 do provedor. A nova rodada independente refez o fluxo desde o início."
     },
     {
       "criterion": "F01-AC18",

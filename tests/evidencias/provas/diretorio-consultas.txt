@@ -1,15 +1,14 @@
-2026-12-22T14:20:42.517+00:00 consultar_time {"nome_ou_id": "Plataforma"}
-2026-12-22T14:20:42.549+00:00 listar_cargos {}
-2026-12-22T14:20:55.764+00:00 consultar_time {"nome_ou_id": "Risco"}
-2026-12-22T14:20:55.791+00:00 listar_cargos {}
-2026-12-22T14:21:15.269+00:00 consultar_time {"nome_ou_id": "Jurídico"}
-2026-12-22T14:21:16.642+00:00 consultar_time {"nome_ou_id": "Dados"}
-2026-12-22T14:21:16.675+00:00 listar_cargos {}
-2026-12-22T14:21:29.832+00:00 consultar_time {"nome_ou_id": "Plataforma"}
-2026-12-22T14:21:29.864+00:00 listar_cargos {}
-2026-12-22T14:22:00.966+00:00 consultar_time {"nome_ou_id": "Plataforma"}
-2026-12-22T14:22:01.000+00:00 listar_cargos {}
-2026-12-22T14:22:17.534+00:00 consultar_time {"nome_ou_id": "Pagamentos"}
-2026-12-22T14:22:17.571+00:00 listar_cargos {}
-2026-12-22T14:22:25.655+00:00 consultar_colaborador {"nome_ou_email": "Marcos Vieira"}
-2026-12-22T14:22:31.108+00:00 consultar_colaborador {"nome_ou_email": "Priscila Alencar"}
+2026-12-22T15:27:40.375+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:27:40.415+00:00 listar_cargos {}
+2026-12-22T15:28:22.300+00:00 consultar_time {"nome_ou_id": "Risco"}
+2026-12-22T15:28:22.332+00:00 listar_cargos {}
+2026-12-22T15:28:31.843+00:00 consultar_time {"nome_ou_id": "Dados"}
+2026-12-22T15:28:31.871+00:00 listar_cargos {}
+2026-12-22T15:28:46.798+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:28:46.829+00:00 listar_cargos {}
+2026-12-22T15:28:52.731+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:28:52.762+00:00 listar_cargos {}
+2026-12-22T15:29:12.400+00:00 consultar_time {"nome_ou_id": "Pagamentos"}
+2026-12-22T15:29:12.435+00:00 listar_cargos {}
+2026-12-22T15:29:20.939+00:00 consultar_colaborador {"nome_ou_email": "Marcos Vieira"}
+2026-12-22T15:29:31.411+00:00 consultar_colaborador {"nome_ou_email": "Priscila Alencar"}

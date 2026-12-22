@@ -1,10 +1,10 @@
 [
   {
     "pedido": {
-      "pedido_id": "76fe6670-5b6f-4e84-afcf-ce8eec546591",
+      "pedido_id": "f5dc37c8-7996-4b67-820a-8cb79b688d97",
       "situacao": "aguardando_resposta",
       "pendencia": {
-        "id": "bc01ad05-c0ec-4f52-9957-57e3942e446f",
+        "id": "92aedb1d-d50a-4ffc-9196-b6333e329c42",
         "mensagem": "Sofia Arantes aprova os acessos sensíveis de Daniela Torres?",
         "tipo": "aprovacao",
         "gestor": {
@@ -33,8 +33,16 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
           },
           {
             "sistema": "nuvem",
@@ -53,16 +61,8 @@
             "recurso": "plataforma"
           },
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "plataforma"
+            "sistema": "email",
+            "recurso": "conta"
           }
         ],
         "revogados": []
@@ -70,7 +70,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:20:42.569299+00:00",
+        "horario": "2026-12-22T15:27:40.443486+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -81,7 +81,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:42.616888+00:00",
+        "horario": "2026-12-22T15:27:40.490272+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -93,7 +93,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:43.414242+00:00",
+        "horario": "2026-12-22T15:27:41.286019+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -105,7 +105,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:43.415012+00:00",
+        "horario": "2026-12-22T15:27:41.288590+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
@@ -117,7 +117,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:43.417467+00:00",
+        "horario": "2026-12-22T15:27:41.291004+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -129,7 +129,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:43.423646+00:00",
+        "horario": "2026-12-22T15:27:41.297272+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -141,7 +141,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:43.427741+00:00",
+        "horario": "2026-12-22T15:27:41.302048+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -153,7 +153,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:44.224638+00:00",
+        "horario": "2026-12-22T15:27:42.097897+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -165,7 +165,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:44.233281+00:00",
+        "horario": "2026-12-22T15:27:42.107715+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -177,7 +177,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:44.237909+00:00",
+        "horario": "2026-12-22T15:27:42.112865+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -189,7 +189,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:45.029956+00:00",
+        "horario": "2026-12-22T15:27:42.903075+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -201,7 +201,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:45.043082+00:00",
+        "horario": "2026-12-22T15:27:42.918248+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -213,10 +213,10 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:45.066881+00:00",
+        "horario": "2026-12-22T15:27:42.944217+00:00",
         "etapa": "pedido_aprovacao",
         "detalhe": {
-          "id": "bc01ad05-c0ec-4f52-9957-57e3942e446f",
+          "id": "92aedb1d-d50a-4ffc-9196-b6333e329c42",
           "mensagem": "Sofia Arantes aprova os acessos sensíveis de Daniela Torres?",
           "tipo": "aprovacao",
           "gestor": {
@@ -240,7 +240,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "0a16a0d4-8e58-4725-8c0f-d8024a7bab9d",
+      "pedido_id": "4fae4c89-ff4b-4bab-8a40-8f6884066606",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -253,8 +253,16 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "risco"
           },
           {
             "sistema": "nuvem",
@@ -273,16 +281,8 @@
             "recurso": "risco"
           },
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "risco"
+            "sistema": "email",
+            "recurso": "conta"
           }
         ],
         "revogados": []
@@ -290,7 +290,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:20:55.809718+00:00",
+        "horario": "2026-12-22T15:28:22.351542+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -301,7 +301,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:55.854072+00:00",
+        "horario": "2026-12-22T15:28:22.404401+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -313,19 +313,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:56.657557+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "avisos",
-          "metodo": "POST",
-          "caminho": "/chat/canais/avisos/membros",
-          "email": "carla.mendes@nimbus.dev",
-          "status": 201
-        }
-      },
-      {
-        "horario": "2026-12-22T14:20:56.658556+00:00",
+        "horario": "2026-12-22T15:28:23.201158+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -337,7 +325,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:56.661674+00:00",
+        "horario": "2026-12-22T15:28:23.211133+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T15:28:23.212259+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
@@ -349,7 +349,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:56.662282+00:00",
+        "horario": "2026-12-22T15:28:23.214347+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -361,7 +361,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:56.667154+00:00",
+        "horario": "2026-12-22T15:28:23.221246+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -373,7 +373,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:57.466953+00:00",
+        "horario": "2026-12-22T15:28:24.020287+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -385,7 +385,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:57.472598+00:00",
+        "horario": "2026-12-22T15:28:24.028962+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -397,7 +397,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:57.475490+00:00",
+        "horario": "2026-12-22T15:28:24.033059+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -409,7 +409,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:58.274001+00:00",
+        "horario": "2026-12-22T15:28:24.827738+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -421,7 +421,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:20:58.283975+00:00",
+        "horario": "2026-12-22T15:28:24.838644+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -436,7 +436,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "d750b9c0-c802-4e89-b841-be0eeb28b659",
+      "pedido_id": "997e23b0-524d-4316-8bca-9c8e5c101f38",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -449,8 +449,16 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
           },
           {
             "sistema": "nuvem",
@@ -469,16 +477,8 @@
             "recurso": "dados"
           },
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "dados"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
+            "sistema": "email",
+            "recurso": "conta"
           }
         ],
         "revogados": []
@@ -486,7 +486,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:21:01.118079+00:00",
+        "horario": "2026-12-22T15:28:28.723748+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -497,54 +497,54 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:01.138100+00:00",
+        "horario": "2026-12-22T15:28:28.733660+00:00",
         "etapa": "pergunta_rh",
         "detalhe": {
-          "id": "7c1471d6-f3e4-4ec1-ac95-6de170ce51db",
+          "id": "89352f75-7fe7-4eb6-9bcb-ca98fc9287e4",
           "mensagem": "Qual é o time da pessoa?",
           "tipo": "dado_faltante",
           "campo": "time"
         }
       },
       {
-        "horario": "2026-12-22T14:21:01.676673+00:00",
+        "horario": "2026-12-22T15:28:29.281991+00:00",
         "etapa": "resposta_rh",
         "detalhe": {
-          "pendencia_id": "7c1471d6-f3e4-4ec1-ac95-6de170ce51db",
+          "pendencia_id": "89352f75-7fe7-4eb6-9bcb-ca98fc9287e4",
           "texto": "É do time Jurídico"
         }
       },
       {
-        "horario": "2026-12-22T14:21:15.286727+00:00",
+        "horario": "2026-12-22T15:28:30.287393+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
           "pessoa": "Rodrigo Salles",
-          "time": "Jurídico",
+          "time": null,
           "cargo": "analista de produto",
           "nivel": "pleno"
         }
       },
       {
-        "horario": "2026-12-22T14:21:15.293082+00:00",
+        "horario": "2026-12-22T15:28:30.296776+00:00",
         "etapa": "pergunta_rh",
         "detalhe": {
-          "id": "64d68aa0-3001-4239-bc5c-bb76e2010abf",
+          "id": "c98dc918-f822-4393-9e59-c9fd56a8d0fc",
           "mensagem": "Qual é o time da pessoa?",
           "tipo": "dado_faltante",
           "campo": "time"
         }
       },
       {
-        "horario": "2026-12-22T14:21:15.554079+00:00",
+        "horario": "2026-12-22T15:28:30.841170+00:00",
         "etapa": "resposta_rh",
         "detalhe": {
-          "pendencia_id": "64d68aa0-3001-4239-bc5c-bb76e2010abf",
+          "pendencia_id": "c98dc918-f822-4393-9e59-c9fd56a8d0fc",
           "texto": "É do time de Dados"
         }
       },
       {
-        "horario": "2026-12-22T14:21:16.697103+00:00",
+        "horario": "2026-12-22T15:28:31.886109+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -555,7 +555,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:16.753081+00:00",
+        "horario": "2026-12-22T15:28:31.930958+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -567,7 +567,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:17.552616+00:00",
+        "horario": "2026-12-22T15:28:32.729832+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -579,19 +579,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:17.556426+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "POST",
-          "caminho": "/email/contas",
-          "email": "rodrigo.salles@nimbus.dev",
-          "status": 201
-        }
-      },
-      {
-        "horario": "2026-12-22T14:21:17.556946+00:00",
+        "horario": "2026-12-22T15:28:32.732088+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -603,7 +591,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:17.559231+00:00",
+        "horario": "2026-12-22T15:28:32.734411+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T15:28:32.737023+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -615,7 +615,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:17.563163+00:00",
+        "horario": "2026-12-22T15:28:32.742166+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -627,7 +627,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:18.362503+00:00",
+        "horario": "2026-12-22T15:28:33.544127+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -639,7 +639,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:18.368105+00:00",
+        "horario": "2026-12-22T15:28:33.549096+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -651,7 +651,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:18.371075+00:00",
+        "horario": "2026-12-22T15:28:33.558053+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -663,7 +663,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:19.167221+00:00",
+        "horario": "2026-12-22T15:28:34.351790+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -675,7 +675,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:19.175709+00:00",
+        "horario": "2026-12-22T15:28:34.366658+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -690,7 +690,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "dd56a451-204e-4737-aac3-95d09eb5ff6f",
+      "pedido_id": "1db5782b-d298-4690-90b3-1f4081985336",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -703,8 +703,16 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
           },
           {
             "sistema": "nuvem",
@@ -723,16 +731,8 @@
             "recurso": "plataforma"
           },
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "plataforma"
+            "sistema": "email",
+            "recurso": "conta"
           }
         ],
         "revogados": []
@@ -740,7 +740,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:21:29.890772+00:00",
+        "horario": "2026-12-22T15:28:46.846563+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -751,7 +751,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:29.950660+00:00",
+        "horario": "2026-12-22T15:28:46.885852+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -763,19 +763,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:30.756208+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "POST",
-          "caminho": "/email/contas",
-          "email": "beatriz.nunes@nimbus.dev",
-          "status": 201
-        }
-      },
-      {
-        "horario": "2026-12-22T14:21:30.756895+00:00",
+        "horario": "2026-12-22T15:28:47.689845+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -787,7 +775,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:30.757403+00:00",
+        "horario": "2026-12-22T15:28:47.692842+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -799,7 +787,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:30.761102+00:00",
+        "horario": "2026-12-22T15:28:47.699409+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T15:28:47.702169+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -811,7 +811,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:30.766731+00:00",
+        "horario": "2026-12-22T15:28:47.710411+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -823,7 +823,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:31.566803+00:00",
+        "horario": "2026-12-22T15:28:48.509542+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -835,7 +835,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:31.574000+00:00",
+        "horario": "2026-12-22T15:28:48.518110+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -847,7 +847,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:31.578107+00:00",
+        "horario": "2026-12-22T15:28:48.523711+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -859,7 +859,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:32.371818+00:00",
+        "horario": "2026-12-22T15:28:49.315534+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -871,7 +871,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:32.383569+00:00",
+        "horario": "2026-12-22T15:28:49.331250+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -883,10 +883,10 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:32.409285+00:00",
+        "horario": "2026-12-22T15:28:49.356217+00:00",
         "etapa": "pedido_aprovacao",
         "detalhe": {
-          "id": "01a3cdec-a963-4393-bdde-0d871ffc5ef0",
+          "id": "a8f64155-1aa1-4b14-b3e1-3fea3fee75b7",
           "mensagem": "Sofia Arantes aprova os acessos sensíveis de Beatriz Nunes?",
           "tipo": "aprovacao",
           "gestor": {
@@ -907,10 +907,10 @@
         }
       },
       {
-        "horario": "2026-12-22T14:21:32.838817+00:00",
+        "horario": "2026-12-22T15:28:49.836011+00:00",
         "etapa": "decisao_gestor",
         "detalhe": {
-          "pendencia_id": "01a3cdec-a963-4393-bdde-0d871ffc5ef0",
+          "pendencia_id": "a8f64155-1aa1-4b14-b3e1-3fea3fee75b7",
           "aprovado": false,
           "gestor": {
             "id": "g3",
@@ -923,7 +923,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "f2025edd-20f9-4412-b1ad-5040296a817e",
+      "pedido_id": "66777e61-b5e9-46c4-a9ee-f179bb36d6c8",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -936,8 +936,16 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
           },
           {
             "sistema": "nuvem",
@@ -956,24 +964,16 @@
             "recurso": "plataforma"
           },
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "plataforma"
-          },
-          {
-            "sistema": "github",
-            "recurso": "infraestrutura"
+            "sistema": "email",
+            "recurso": "conta"
           },
           {
             "sistema": "nuvem",
             "recurso": "deploy-producao"
+          },
+          {
+            "sistema": "github",
+            "recurso": "infraestrutura"
           }
         ],
         "revogados": []
@@ -981,7 +981,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:22:01.021843+00:00",
+        "horario": "2026-12-22T15:28:52.779596+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -992,7 +992,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.065262+00:00",
+        "horario": "2026-12-22T15:28:52.820988+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1004,7 +1004,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.869375+00:00",
+        "horario": "2026-12-22T15:28:53.617615+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1016,7 +1016,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.869789+00:00",
+        "horario": "2026-12-22T15:28:53.618385+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1028,7 +1028,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.872012+00:00",
+        "horario": "2026-12-22T15:28:53.623660+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
@@ -1040,7 +1040,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.873293+00:00",
+        "horario": "2026-12-22T15:28:53.629733+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1052,7 +1052,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:01.876703+00:00",
+        "horario": "2026-12-22T15:28:53.635897+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1064,7 +1064,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:02.677387+00:00",
+        "horario": "2026-12-22T15:28:54.427648+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1076,7 +1076,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:02.681888+00:00",
+        "horario": "2026-12-22T15:28:54.444211+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1088,7 +1088,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:02.685580+00:00",
+        "horario": "2026-12-22T15:28:54.450646+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1100,7 +1100,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:03.482860+00:00",
+        "horario": "2026-12-22T15:28:55.232873+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1112,7 +1112,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:03.490224+00:00",
+        "horario": "2026-12-22T15:28:55.257245+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1124,10 +1124,10 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:03.519607+00:00",
+        "horario": "2026-12-22T15:28:55.278377+00:00",
         "etapa": "pedido_aprovacao",
         "detalhe": {
-          "id": "d6bb037f-3637-4891-b0ad-162ecc33a697",
+          "id": "d1e08742-5b02-4fca-bde3-c76810cb925a",
           "mensagem": "Sofia Arantes aprova os acessos sensíveis de Tiago Prado?",
           "tipo": "aprovacao",
           "gestor": {
@@ -1148,10 +1148,10 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:12.679575+00:00",
+        "horario": "2026-12-22T15:29:06.514609+00:00",
         "etapa": "decisao_gestor",
         "detalhe": {
-          "pendencia_id": "d6bb037f-3637-4891-b0ad-162ecc33a697",
+          "pendencia_id": "d1e08742-5b02-4fca-bde3-c76810cb925a",
           "aprovado": true,
           "gestor": {
             "id": "g3",
@@ -1161,7 +1161,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:12.870637+00:00",
+        "horario": "2026-12-22T15:29:06.635258+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1173,7 +1173,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:13.669746+00:00",
+        "horario": "2026-12-22T15:29:07.434617+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1185,7 +1185,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:13.675531+00:00",
+        "horario": "2026-12-22T15:29:07.440643+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1200,7 +1200,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "ed57b87a-9ba8-4e93-a64c-5acf7dceee22",
+      "pedido_id": "202e414c-fd4a-408d-8aa8-a0668bca6e0c",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -1213,20 +1213,8 @@
       "acessos": {
         "criados": [
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "pagamentos"
-          },
-          {
-            "sistema": "github",
-            "recurso": "pagamentos"
+            "sistema": "email",
+            "recurso": "conta"
           },
           {
             "sistema": "nuvem",
@@ -1237,8 +1225,20 @@
             "recurso": "pagamentos-leitura"
           },
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "github",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "pagamentos"
           }
         ],
         "revogados": []
@@ -1246,7 +1246,7 @@
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:22:17.593043+00:00",
+        "horario": "2026-12-22T15:29:12.452156+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "admissao",
@@ -1257,7 +1257,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:17.641773+00:00",
+        "horario": "2026-12-22T15:29:12.484800+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1269,7 +1269,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:18.433200+00:00",
+        "horario": "2026-12-22T15:29:13.284835+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1281,7 +1281,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:18.433826+00:00",
+        "horario": "2026-12-22T15:29:13.285986+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:13.286795+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
@@ -1293,19 +1305,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:18.441958+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "avisos",
-          "metodo": "POST",
-          "caminho": "/chat/canais/avisos/membros",
-          "email": "renata.duarte@nimbus.dev",
-          "status": 503
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:18.446849+00:00",
+        "horario": "2026-12-22T15:29:13.289207+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1317,7 +1317,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:18.551553+00:00",
+        "horario": "2026-12-22T15:29:13.394623+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1329,7 +1329,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:18.555966+00:00",
+        "horario": "2026-12-22T15:29:13.398129+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1341,7 +1341,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:19.350460+00:00",
+        "horario": "2026-12-22T15:29:14.193326+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1353,7 +1353,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:19.360875+00:00",
+        "horario": "2026-12-22T15:29:14.204730+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1365,7 +1365,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:20.357084+00:00",
+        "horario": "2026-12-22T15:29:15.202542+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1377,7 +1377,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:21.563807+00:00",
+        "horario": "2026-12-22T15:29:16.409133+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1389,7 +1389,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:22.371550+00:00",
+        "horario": "2026-12-22T15:29:17.214628+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1401,7 +1401,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:23.178487+00:00",
+        "horario": "2026-12-22T15:29:18.021910+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1416,7 +1416,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "f7e26753-2a0c-46f4-9e8b-07263ddad1e2",
+      "pedido_id": "e8c4c39c-69a3-4d8d-b24b-b8327b6f8339",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -1427,20 +1427,8 @@
         "criados": [],
         "revogados": [
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "pagamentos"
-          },
-          {
-            "sistema": "github",
-            "recurso": "pagamentos"
+            "sistema": "email",
+            "recurso": "conta"
           },
           {
             "sistema": "nuvem",
@@ -1459,15 +1447,27 @@
             "recurso": "deploy-producao"
           },
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "github",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "pagamentos"
           }
         ]
       }
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:22:25.686279+00:00",
+        "horario": "2026-12-22T15:29:20.970633+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "desligamento",
@@ -1478,7 +1478,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:25.724900+00:00",
+        "horario": "2026-12-22T15:29:21.005430+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1490,7 +1490,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:25.734772+00:00",
+        "horario": "2026-12-22T15:29:21.011482+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1502,19 +1502,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:25.740162+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "GET",
-          "caminho": "/email/contas",
-          "email": "marcos.vieira@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:25.743487+00:00",
+        "horario": "2026-12-22T15:29:21.013401+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1526,7 +1514,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:25.747537+00:00",
+        "horario": "2026-12-22T15:29:21.015423+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1538,7 +1526,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:25.748646+00:00",
+        "horario": "2026-12-22T15:29:21.016841+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "GET",
+          "caminho": "/email/contas",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:21.018796+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1550,19 +1550,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.547884+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "DELETE",
-          "caminho": "/email/contas/marcos.vieira@nimbus.dev",
-          "email": "marcos.vieira@nimbus.dev",
-          "status": 204
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:26.549639+00:00",
+        "horario": "2026-12-22T15:29:21.820142+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1574,7 +1562,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.553679+00:00",
+        "horario": "2026-12-22T15:29:21.823181+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1586,7 +1574,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.555226+00:00",
+        "horario": "2026-12-22T15:29:21.826078+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:21.826537+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1598,7 +1598,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.556931+00:00",
+        "horario": "2026-12-22T15:29:21.831127+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1610,7 +1610,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.558662+00:00",
+        "horario": "2026-12-22T15:29:21.833945+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1622,7 +1622,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.560328+00:00",
+        "horario": "2026-12-22T15:29:21.838268+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1634,7 +1634,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:26.561997+00:00",
+        "horario": "2026-12-22T15:29:21.841042+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
@@ -1646,7 +1646,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:27.354308+00:00",
+        "horario": "2026-12-22T15:29:22.627757+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1658,7 +1658,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:27.364236+00:00",
+        "horario": "2026-12-22T15:29:22.647153+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1670,7 +1670,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:27.368253+00:00",
+        "horario": "2026-12-22T15:29:22.655715+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1682,7 +1682,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:28.158691+00:00",
+        "horario": "2026-12-22T15:29:23.434342+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1694,7 +1694,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:28.173229+00:00",
+        "horario": "2026-12-22T15:29:23.461416+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1706,7 +1706,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:28.177071+00:00",
+        "horario": "2026-12-22T15:29:23.465688+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1718,7 +1718,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:28.181333+00:00",
+        "horario": "2026-12-22T15:29:23.471084+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -1730,7 +1730,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:28.963909+00:00",
+        "horario": "2026-12-22T15:29:24.239687+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1745,7 +1745,7 @@
   },
   {
     "pedido": {
-      "pedido_id": "326bcd1c-4e15-43a9-9d8d-ddbcdf4ec1a9",
+      "pedido_id": "4ad312ad-42c2-466f-af5b-c6a9dcc6e16e",
       "situacao": "concluido",
       "pendencia": null,
       "pedido": {
@@ -1756,20 +1756,8 @@
         "criados": [],
         "revogados": [
           {
-            "sistema": "chat",
-            "recurso": "avisos"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "dados"
-          },
-          {
-            "sistema": "chat",
-            "recurso": "geral"
-          },
-          {
-            "sistema": "github",
-            "recurso": "dados"
+            "sistema": "email",
+            "recurso": "conta"
           },
           {
             "sistema": "nuvem",
@@ -1784,15 +1772,27 @@
             "recurso": "deploy-homolog"
           },
           {
-            "sistema": "email",
-            "recurso": "conta"
+            "sistema": "github",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
           }
         ]
       }
     },
     "trilha": [
       {
-        "horario": "2026-12-22T14:22:31.136063+00:00",
+        "horario": "2026-12-22T15:29:31.445743+00:00",
         "etapa": "pedido_estruturado",
         "detalhe": {
           "tipo": "desligamento",
@@ -1803,43 +1803,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:31.170268+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "GET",
-          "caminho": "/email/contas",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.173772+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "github",
-          "recurso": "dados",
-          "metodo": "GET",
-          "caminho": "/github/times/dados/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.176792+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "avisos",
-          "metodo": "GET",
-          "caminho": "/chat/canais/avisos/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.180171+00:00",
+        "horario": "2026-12-22T15:29:31.481815+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1851,55 +1815,43 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:31.980479+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "email",
-          "recurso": "conta",
-          "metodo": "DELETE",
-          "caminho": "/email/contas/priscila.alencar@nimbus.dev",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 503
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.981334+00:00",
+        "horario": "2026-12-22T15:29:31.485958+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "github",
           "recurso": "dados",
-          "metodo": "DELETE",
-          "caminho": "/github/times/dados/membros/priscila.alencar@nimbus.dev",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 204
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.983227+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "avisos",
-          "metodo": "DELETE",
-          "caminho": "/chat/canais/avisos/membros/priscila.alencar@nimbus.dev",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 204
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.985081+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "github",
-          "recurso": "infraestrutura",
           "metodo": "GET",
-          "caminho": "/github/times/infraestrutura/membros",
+          "caminho": "/github/times/dados/membros",
           "email": "priscila.alencar@nimbus.dev",
           "status": 200
         }
       },
       {
-        "horario": "2026-12-22T14:22:31.986658+00:00",
+        "horario": "2026-12-22T15:29:31.488966+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "GET",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:31.492908+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "GET",
+          "caminho": "/email/contas",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.295865+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -1911,91 +1863,19 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:31.988424+00:00",
+        "horario": "2026-12-22T15:29:32.297657+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
-          "sistema": "chat",
+          "sistema": "github",
           "recurso": "dados",
-          "metodo": "GET",
-          "caminho": "/chat/canais/dados/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.990050+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "github",
-          "recurso": "pagamentos",
-          "metodo": "GET",
-          "caminho": "/github/times/pagamentos/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.994313+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "github",
-          "recurso": "plataforma",
-          "metodo": "GET",
-          "caminho": "/github/times/plataforma/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:31.999152+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "github",
-          "recurso": "risco",
-          "metodo": "GET",
-          "caminho": "/github/times/risco/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:32.791852+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "nuvem",
-          "recurso": "dados-leitura",
           "metodo": "DELETE",
-          "caminho": "/nuvem/papeis/atr-6",
+          "caminho": "/github/times/dados/membros/priscila.alencar@nimbus.dev",
           "email": "priscila.alencar@nimbus.dev",
           "status": 204
         }
       },
       {
-        "horario": "2026-12-22T14:22:32.793301+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "dados",
-          "metodo": "DELETE",
-          "caminho": "/chat/canais/dados/membros/priscila.alencar@nimbus.dev",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 204
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:32.797969+00:00",
-        "etapa": "chamada_sistema",
-        "detalhe": {
-          "sistema": "chat",
-          "recurso": "geral",
-          "metodo": "GET",
-          "caminho": "/chat/canais/geral/membros",
-          "email": "priscila.alencar@nimbus.dev",
-          "status": 200
-        }
-      },
-      {
-        "horario": "2026-12-22T14:22:32.887507+00:00",
+        "horario": "2026-12-22T15:29:32.299514+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
@@ -2007,7 +1887,127 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.597751+00:00",
+        "horario": "2026-12-22T15:29:32.300984+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/avisos/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.303394+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "infraestrutura",
+          "metodo": "GET",
+          "caminho": "/github/times/infraestrutura/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.305339+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "GET",
+          "caminho": "/chat/canais/dados/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.307836+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "pagamentos",
+          "metodo": "GET",
+          "caminho": "/github/times/pagamentos/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.310977+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "GET",
+          "caminho": "/github/times/plataforma/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:32.314876+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "risco",
+          "metodo": "GET",
+          "caminho": "/github/times/risco/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:33.102901+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "dados-leitura",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-6",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:33.109085+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/dados/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:33.111723+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "GET",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:33.206332+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T15:29:33.910136+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "nuvem",
@@ -2019,7 +2019,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.602961+00:00",
+        "horario": "2026-12-22T15:29:33.915627+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -2031,7 +2031,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.607707+00:00",
+        "horario": "2026-12-22T15:29:33.918825+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -2043,7 +2043,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.612112+00:00",
+        "horario": "2026-12-22T15:29:33.921699+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -2055,7 +2055,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.616135+00:00",
+        "horario": "2026-12-22T15:29:33.925371+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "chat",
@@ -2067,7 +2067,7 @@
         }
       },
       {
-        "horario": "2026-12-22T14:22:33.893390+00:00",
+        "horario": "2026-12-22T15:29:34.212233+00:00",
         "etapa": "chamada_sistema",
         "detalhe": {
           "sistema": "email",
