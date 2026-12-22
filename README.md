@@ -47,6 +47,9 @@ O [desenho de arquitetura](docs/design/architecture.md) detalha as fronteiras. O
 ```text
 esteira/              Backend Python que implementa o desafio
   tests/              Testes próprios do backend
+frontend/             Painel operacional React e testes próprios
+infra/                Composição Docker do conjunto
+tests/e2e/            Jornadas QA do sistema completo
 dados/                Política e diretório fornecidos
 nimbus/               Simuladores, servidor MCP e verificador fornecidos
 testes/               Suíte original dos simuladores
@@ -55,7 +58,7 @@ pyproject.toml        Configuração uv e comandos de distribuição
 uv.lock               Versões resolvidas das dependências
 ```
 
-A aplicação mantém três processos independentes no ambiente local. O backend roda na porta 8000, o simulador HTTP na 8100 e o diretório MCP na 8765. Os três diretórios fornecidos pelo exercício, `dados/`, `nimbus/` e `testes/`, conservam a estrutura e o conteúdo originais. Dentro do backend, as pastas identificam responsabilidades da aplicação, com o ponto de entrada de composição em `esteira/api.py`. O contrato de entrega exige a API e a execução com uv na raiz, com o Swagger disponível para exploração local.
+A aplicação mantém os três processos do contrato oficial. O backend roda na porta 8000, o simulador HTTP na 8100 e o diretório MCP na 8765. O painel React é um quarto serviço opcional, acessível por padrão na porta 18086 com a composição Docker. Os três diretórios fornecidos pelo exercício, `dados/`, `nimbus/` e `testes/`, conservam a estrutura e o conteúdo originais. Dentro do backend, as pastas identificam responsabilidades da aplicação, com o ponto de entrada de composição em `esteira/api.py`. O contrato de entrega exige a API e a execução com uv na raiz, com o Swagger disponível para exploração local.
 
 ```text
 esteira/
@@ -144,3 +147,41 @@ curl -sS "http://localhost:8000/pedidos/$PEDIDO/trilha"
 Para a pendência de gestor, envie `{"aprovado":true}` ou `{"aprovado":false}` no campo `resposta`. Para testar a retomada, pare apenas a API com Ctrl+C e suba-a com o mesmo comando. Preserve `var/pedidos.sqlite3` e os dois serviços da Nimbus. O diretório registra consultas em `var/diretorio-consultas.log`.
 
 A suíte padrão roda com `uv run pytest`. Para incluir as integrações locais, use `TESTAR_MCP=1 TESTAR_NIMBUS=1 uv run pytest` com os simuladores dedicados ativos. Esses testes criam acessos fictícios e controlam apenas a saída do modelo nos cenários da API. O teste completo de interpretação usa o Gemini real pelo comando de inicialização acima.
+
+### Painel operacional e execução com Docker
+
+O painel adicional permite abrir pedidos com texto livre, reproduzir os casos de demonstração, comunicar respostas do RH e do gestor e acompanhar a trilha. A página de simuladores mostra o estado dos quatro sistemas e permite configurar falhas de demonstração com dados fictícios. O frontend consome o mesmo contrato da API pelo seu proxy, sem transportar a chave de acesso ao modelo.
+
+Para subir o conjunto com Docker Compose, instale Docker com Compose v2, configure uma chave do Google AI Studio no ambiente do processo e execute na raiz.
+
+```bash
+make up
+make ps
+```
+
+Abra o [painel operacional](http://127.0.0.1:18086) ou o [Swagger](http://127.0.0.1:8000/docs). As portas podem ser configuradas com `FRONTEND_PORT`, `BACKEND_PORT`, `SISTEMAS_PORT` e `DIRETORIO_PORT`. Para interromper os serviços preservando os volumes, execute `make down`. O painel e os simuladores são destinados ao ambiente local de demonstração, com identidades sintéticas.
+
+### QA de ponta a ponta
+
+Os testes próprios da API estão em `esteira/tests/`, e os testes do frontend em `frontend/tests/`. Os testes gerais em `tests/e2e/` executam jornadas reais pelo navegador e conferem os efeitos na API e nos serviços simulados com o verificador original. As capturas e resultados ficam em um diretório externo ao repositório.
+
+Prepare um projeto Compose descartável, mantendo as portas separadas de qualquer instância em uso. Com a chave já configurada no ambiente e Node.js 22, uv e Docker disponíveis:
+
+```bash
+export COMPOSE_PROJECT_NAME=nimbus-qa
+export FRONTEND_PORT=18096 BACKEND_PORT=28080 SISTEMAS_PORT=28180 DIRETORIO_PORT=28766
+uv sync --locked
+make up
+npm ci --prefix tests/e2e
+(cd tests/e2e && npx playwright install chromium)
+export NIMBUS_QA_ISOLADO=1
+export NIMBUS_QA_FRONTEND=http://127.0.0.1:18096
+export NIMBUS_QA_API=http://127.0.0.1:28080
+export NIMBUS_QA_SISTEMAS=http://127.0.0.1:28180
+export NIMBUS_QA_EVIDENCIAS="$HOME/.local/state/nimbus-qa"
+export NIMBUS_QA_REINICIO='["docker","compose","--env-file","/dev/null","-f","infra/compose.yaml","restart","--no-deps","backend"]'
+make test-e2e
+make down
+```
+
+A suíte reinicializa os simuladores selecionados pelo operador, usa Gemini real e reinicia somente o serviço de backend durante a aprovação. Use um projeto Compose destinado aos testes. As jornadas verificam os efeitos externos independentemente do estado exibido na tela. O [contrato oficial F01](docs/specs/F01-esteira-de-acessos/contract.md) permanece a referência para os 27 critérios do exercício.

@@ -1,0 +1,10 @@
+# O contexto é a raiz. Só entram manifestos, código e fixtures de execução.
+**
+!pyproject.toml
+!uv.lock
+!dados/*.json
+!nimbus/**/*.py
+!esteira/**/*.py
+!esteira/entrypoint.sh
+!infra/simuladores/diretorio.py
+esteira/tests/

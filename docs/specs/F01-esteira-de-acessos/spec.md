@@ -51,7 +51,7 @@ O texto do RH e a extração são entradas sem privilégio. O modelo não recebe
 | `esteira/workflows/fluxo.py` | Rotear, pausar com RequestInput, abrir ramos por sistema e unir resultados. |
 | `esteira/observability/auditoria.py`, `esteira/serializers/pedido.py` | Projetar eventos em histórico, identificar pendência ativa e formar o envelope HTTP de saída. |
 
-Cada operação publica a saída do controller por meio do serializer. O lock mantido pelo controller protege a validação de uma pendência e sua execução de concorrência local, enquanto o serviço de sessões do ADK controla a persistência. O contrato assume um pedido por vez e cobre o reinício durante as duas modalidades de espera humana.
+As operações de abertura, consulta e resposta usam o serializer do pedido. A operação de trilha retorna a projeção cronológica da auditoria. O lock mantido pelo controller protege a validação de uma pendência e sua execução de concorrência local, enquanto o serviço de sessões do ADK controla a persistência. O contrato assume um pedido por vez e cobre o reinício durante as duas modalidades de espera humana.
 
 ## 5. Contratos de interface
 

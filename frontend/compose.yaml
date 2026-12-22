@@ -1,0 +1,20 @@
+name: nimbus-frontend
+services:
+  frontend:
+    build:
+      context: .
+      target: runtime
+    # No Linux, os dois serviços do starter escutam no loopback do host.
+    network_mode: host
+    environment:
+      NIMBUS_BIND: 127.0.0.1
+      NIMBUS_PORT: ${FRONTEND_PORT:-18086}
+      NIMBUS_API_URL: ${NIMBUS_API_URL:-http://127.0.0.1:8000}
+      NIMBUS_SISTEMAS_URL: ${NIMBUS_SISTEMAS_URL:-http://127.0.0.1:8100}
+
+  frontend-gates:
+    network_mode: none
+    profiles: [checks]
+    build:
+      context: .
+      target: checks

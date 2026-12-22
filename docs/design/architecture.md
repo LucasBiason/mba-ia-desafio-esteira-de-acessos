@@ -4,7 +4,7 @@ Versão candidata para o [PRD](../prd/index.md) e a [especificação F01](../spe
 
 ## 1. Objetivo e limites
 
-Uma API local coordena o ciclo de acesso a partir de um texto do RH. O único agente interpreta o pedido. O código conserva o controle sobre o cadastro, a política e cada operação com efeito externo. O exercício usa identidades fictícias e exclui produção e autenticação.
+Uma API local coordena o ciclo de acesso a partir de um texto do RH. O único agente interpreta o pedido. O código conserva o controle sobre o cadastro, a política e cada operação com efeito externo. O exercício usa identidades fictícias e exclui produção e autenticação. O painel React adicional permite explorar e homologar o mesmo fluxo pelo navegador.
 
 ## 2. Arquitetura geral
 
@@ -61,6 +61,29 @@ flowchart TB
 ```
 
 O ponto de entrada reúne a configuração do serviço e monta as dependências concretas. O transporte HTTP valida o formato da entrada e delega o pedido ao controller. O controller coordena a sessão, a execução e a resposta. O workflow concentra as decisões sobre caminhos e lotes. A política e seus modelos podem ser examinados e testados de forma isolada. O diretório remoto e os sistemas de acesso ficam atrás dos adaptadores. A aplicação usa o repositório de sessões do ADK para persistir os eventos exigidos pela retomada.
+
+### 2.2 Painel operacional e topologia local
+
+O cliente visual é um serviço independente do backend. Ele recebe a entrada humana e representa as informações retornadas pela API. A política, as permissões e as decisões processadas pelo ADK continuam no backend.
+
+```mermaid
+flowchart LR
+    U[RH ou gestor de demonstração] -->|HTTP local| F[Frontend React]
+    subgraph DOCKER[Ambiente local com Compose]
+      F -->|/api/pedidos| API[API Python]
+      F -->|/simuladores/admin| S[Simuladores HTTP]
+      API -->|MCP| M[Diretório MCP]
+      API -->|HTTP| S
+      API -->|Sessões| DB[(SQLite)]
+      M -->|Consultas| LOG[(Log MCP)]
+    end
+    API -->|HTTPS| GEM[Gemini]
+    QA[Playwright QA] -->|Navegador| F
+    QA -->|Contrato HTTP| API
+    QA -->|Estado e registro| S
+```
+
+O proxy local do frontend encaminha os caminhos autorizados aos respectivos serviços. O navegador usa uma origem só, e o processo da API recebe a credencial do Gemini. A composição opcional guarda o SQLite e o log MCP em volumes próprios. Os endereços publicados são restritos ao loopback. A execução original com os três comandos uv também está disponível.
 
 ## 3. Componentes e responsabilidades
 
@@ -223,6 +246,29 @@ sequenceDiagram
 ```
 
 A pendência é recuperada dos eventos da sessão. O lock do controller cobre a leitura, a validação do ID e a execução da resposta dentro do processo. O repositório e o Runner compartilham o mesmo serviço de sessões. O reinício funciona porque a aplicação conserva esse arquivo, o nome do workflow e os identificadores das etapas. A mesma retomada se aplica a uma solicitação de informação dirigida ao RH.
+
+### 4.6 Jornada do painel
+
+```mermaid
+stateDiagram-v2
+    [*] --> Formulario
+    Formulario --> Enviando: Enviar texto
+    Enviando --> AguardandoRH: dado_faltante
+    Enviando --> AguardandoGestor: aprovacao
+    Enviando --> Concluido: concluido
+    Enviando --> Falhou: falhou ou erro
+    AguardandoRH --> Enviando: Responder pendencia
+    AguardandoGestor --> Enviando: Aprovar ou recusar
+    Concluido --> Formulario: Novo pedido
+    Falhou --> Formulario: Novo pedido
+    Formulario --> Consultando: Informar pedido_id
+    Consultando --> AguardandoRH: dada pendencia
+    Consultando --> AguardandoGestor: dada aprovacao
+    Consultando --> Concluido: concluido
+    Consultando --> Falhou: falhou ou erro
+```
+
+O operador vê o identificador e a situação devolvidos pelo serviço. Em uma espera pelo RH, pode informar a correção. Na outra espera, apresenta os comuns já concedidos e os sensíveis pendentes antes da decisão. A consulta usa o ID persistido para recuperar o pedido e sua trilha. A tela de simuladores permite conferir os efeitos efetivos, e as jornadas Playwright verificam o mesmo estado diretamente nos serviços.
 
 ## 5. Modelo de dados conceitual
 

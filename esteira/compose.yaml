@@ -1,0 +1,64 @@
+name: nimbus-backend
+
+x-python: &python
+  build:
+    context: ..
+    dockerfile: esteira/Dockerfile
+  init: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+
+x-health: &health
+  interval: 10s
+  timeout: 3s
+  retries: 6
+  start_period: 10s
+  start_interval: 2s
+
+services:
+  sistemas:
+    <<: *python
+    command: [uvicorn, nimbus.sistemas:app, --host, 0.0.0.0, --port, "8100"]
+    ports:
+      - "127.0.0.1:${SISTEMAS_PORT:-8100}:8100"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/openapi.json', timeout=2).close()"]
+
+  diretorio:
+    <<: *python
+    command: [python, -m, infra.simuladores.diretorio]
+    ports:
+      - "127.0.0.1:${DIRETORIO_PORT:-8765}:8765"
+    volumes:
+      - consultas:/app/var
+    healthcheck:
+      <<: *health
+      # Evita criar sessões MCP a cada verificação de disponibilidade.
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=2).close()"]
+
+  backend:
+    <<: *python
+    environment:
+      - GOOGLE_API_KEY
+      - GEMINI_API_KEY
+      - GEMINI_MODEL
+      - NIMBUS_SISTEMAS_URL=http://sistemas:8100
+      - NIMBUS_DIRETORIO_URL=http://diretorio:8765/mcp
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - pedidos:/app/var
+    depends_on:
+      sistemas:
+        condition: service_healthy
+      diretorio:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/openapi.json', timeout=2).close()"]
+
+volumes:
+  consultas:
+  pedidos:
