@@ -13,6 +13,32 @@ Um pedido de RH liga a identificação de uma pessoa às mudanças permitidas pe
 - Depende de: nenhuma outra funcionalidade. O diretório, os simuladores e a política compõem o ambiente fornecido pelo exercício.
 - Fornece: abertura, resposta, consulta e auditoria de um pedido. O endereço de admissão usa primeiro nome e último sobrenome em minúsculas, sem acentos, separados por ponto, no domínio nimbus.dev.
 
+### Como o RH identifica a pessoa
+
+Na admissão, o RH informa o nome completo, o time, o cargo e o nível. O cargo precisa existir, ainda que só o time e o nível alterem a lista de recursos. Datas de entrada e saída contextualizam o texto. O fluxo processa a solicitação recebida, sem agendar uma operação futura. Para uma pessoa chamada Álvaro de Sá, o endereço calculado é `alvaro.sa@nimbus.dev`.
+
+No desligamento, vale o e-mail do cadastro ativo encontrado pelo diretório. Se a busca por nome ou endereço não identificar um colaborador ativo, a esteira pergunta pela pessoa antes de consultar os acessos a remover.
+
+O texto de instrução do leitor é uma configuração versionada do modelo. Ele orienta a extração dos dados. O código confere o cadastro, calcula os recursos e decide se uma resposta corresponde à pendência aberta.
+
+### Regras de concessão
+
+1. Reunir os recursos comuns a todos e os previstos para o time e o nível. Contar uma única vez cada par de sistema e recurso.
+2. Reservar apenas os recursos do perfil também marcados como sensíveis. O pedido em texto livre não concede exceções.
+3. Concluir o lote comum antes de abrir a espera pelo gestor. A pendência identifica o responsável indicado pelo diretório e apresenta o conjunto reservado.
+4. Uma única decisão vale para o conjunto inteiro. A recusa encerra a admissão com os comuns. A aprovação acrescenta exclusivamente o lote reservado.
+
+### Como interpretar as saídas
+
+| Situação | O que o RH pode concluir | Próxima ação |
+| --- | --- | --- |
+| `aguardando_resposta` com dado faltante | A identificação ou o perfil ainda precisa de confirmação | Responder à pergunta com o ID vigente |
+| `aguardando_resposta` com aprovação | Os comuns foram confirmados e os reservados ainda não | Obter a decisão do gestor apresentado |
+| `concluido` | O fluxo terminou, inclusive quando o gestor recusou os sensíveis | Comparar os recursos com o perfil e a decisão |
+| `falhou` | O processamento encontrou um erro. Pode haver efeitos parciais | Conferir os recursos confirmados, a trilha e o consolidado antes de qualquer nova solicitação |
+
+O número de chamadas pode superar o de acessos. Uma leitura de conferência ou uma tentativa sem efeito entra na trilha, mas não corresponde a um novo recurso.
+
 ## Comportamento esperado
 
 - **Dado** um pedido de admissão com pessoa, time, cargo e nível válidos
@@ -38,6 +64,18 @@ Um pedido de RH liga a identificação de uma pessoa às mudanças permitidas pe
 - **Dado** um colaborador ativo e sistemas com falhas temporárias
 - **Quando** o RH solicita o desligamento
 - **Então** todos os acessos da pessoa são revogados e os demais colaboradores conservam os seus.
+
+- **Dado** que o chat recusa três escritas e a nuvem grava uma atribuição antes de responder erro
+- **Quando** a esteira processa a admissão de Renata
+- **Então** cada canal e papel termina com um registro e nenhuma tentativa produz efeito duplicado.
+
+- **Dado** um pedido de desligamento com nome desconhecido
+- **Quando** o diretório não confirma uma pessoa ativa
+- **Então** a esteira solicita identificação ao RH e mantém todos os acessos intactos.
+
+- **Dado** que uma resposta já consumiu a pendência
+- **Quando** o RH reenvia a decisão com o mesmo identificador
+- **Então** recebe conflito e o registro dos sistemas permanece igual.
 
 ## Critérios de aceite
 
@@ -87,9 +125,14 @@ O ambiente simula um agente de RH confiável. Quem recebe a resposta do gestor �
 
 ## Tratamento de erros
 
-| Falha | Resultado observável | Estado e recovery |
+| Falha | Resultado observável | Estado e recuperação |
 | --- | --- | --- |
 | Informação ausente ou inválida | Pendência para o RH sem concessões | Aguardar correção e repetir a validação |
 | Pendência desconhecida ou consumida | Conflito HTTP 409 | Preservar o estado consultável |
 | Falha temporária de escrita | Tentativa registrada | Conciliar antes de repetir um efeito incerto |
 | Dependência indisponível de forma persistente ou dado de integração inválido | Pedido com falha e etapa diagnosticável | Manter os efeitos confirmados na trilha para inspeção sem desfazer acessos alheios |
+| Corpo vazio, resposta incompatível ou aprovação em texto | HTTP 422 | Corrigir o formato. A resposta inválida não consome a pendência |
+| Pedido desconhecido | HTTP 404 na consulta, trilha ou resposta com corpo válido | Conferir o ID da sessão e a instância consultada |
+| Gestor recusa os sensíveis | Pedido concluído, decisão registrada | Conferir o perfil sem sensíveis, sem tentar concedê-los outra vez |
+| Resposta de abertura perdida | O cliente não consegue determinar o resultado apenas pela conexão | Verificar o estado da pessoa e o registro antes de emitir outro pedido. Uma nova abertura cria outro ID |
+| Restauração durante a espera | A sessão continua consultável, mas o simulador voltou às condições iniciais | Manter o pedido antigo como histórico e iniciar um novo ensaio. A API não invalida automaticamente a pendência |

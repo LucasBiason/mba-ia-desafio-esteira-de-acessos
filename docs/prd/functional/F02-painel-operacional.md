@@ -2,7 +2,7 @@
 
 Domínio: Operação local | Onda: 2 | Prioridade: 2
 
-Requisitos não funcionais relacionados: nenhum específico da extensão. A continuidade da sessão pertence à F01. Os requisitos de interação do painel estão nesta funcionalidade.
+Requisitos não funcionais relacionados: nenhum adicional. A continuidade da sessão pertence à F01. Os requisitos de interação do painel estão nesta funcionalidade.
 
 ## Descrição
 
@@ -12,6 +12,24 @@ O operador usa dados fictícios para acompanhar uma admissão ou um desligamento
 
 - Depende de: [F01](F01-esteira-de-acessos.md) para abrir, consultar, retomar e auditar pedidos. Os simuladores fornecem o estado e os controles do laboratório.
 - Fornece: uma tela de pedidos com exemplos editáveis e uma tela de simulação, com resultados vinculados ao pedido ou à pessoa consultada.
+
+### Da solicitação ao resultado
+
+1. Em **Pedidos**, escolher um dos sete exemplos ou escrever a solicitação. O exemplo preenche o campo e permanece editável. A operação só começa em **Enviar pedido**.
+2. Aguardar o retorno e guardar o ID. O detalhe mostra pessoa, situação, perfil disponível e recursos agrupados por sistema. Ao abrir **Novo pedido**, o operador pode recuperar uma sessão pelo ID.
+3. Se faltar um dado, responder à pergunta vigente. Se houver aprovação, conferir gestor e recursos antes de decidir. Uma nova pergunta pode ter outro ID dentro do mesmo pedido.
+4. Ler a trilha para distinguir interpretação, resposta humana, tentativas e efeitos. Em **Simuladores**, consultar o e-mail para comparar os recursos atuais e suas quantidades.
+
+### Como reproduzir uma falha
+
+| Controle | Quando usar | Sinal a observar |
+| --- | --- | --- |
+| Falhas da Renata | Antes da admissão em Pagamentos | Chat temporariamente indisponível e gravação da nuvem com resposta de erro |
+| Desativar falhas | Antes do desligamento de Marcos | Serviços sem falhas injetadas |
+| Falhas da Priscila | Antes do segundo desligamento | Duas tentativas de e-mail indisponível antes da remoção |
+| Restaurar simuladores | Ao preparar outro ensaio em instância descartável | Acessos iniciais restaurados, falhas e registro limpos. O histórico da API permanece |
+
+**Limite da restauração.** Uma pendência aberta antes da restauração ainda pode aparecer na tela. A API mantém o estado da antiga execução e não bloqueia automaticamente a resposta. Não retomar essa pendência. Abrir um pedido novo para que o lote comum seja calculado e executado sobre o cenário atual.
 
 ## Comportamento esperado
 
@@ -27,6 +45,18 @@ O operador usa dados fictícios para acompanhar uma admissão ou um desligamento
 - **Dado** um simulador local
 - **Quando** o operador cancela a restauração
 - **Então** os dados permanecem intactos.
+
+- **Dado** um pedido concluído e seu identificador
+- **Quando** o operador consulta a sessão e depois o e-mail
+- **Então** vê o histórico daquela operação e, separadamente, as quantidades atuais de recursos.
+
+- **Dado** um pedido em espera e uma restauração confirmada
+- **Quando** o operador consulta o ID anterior
+- **Então** a sessão preserva a pendência original, mesmo que os simuladores já tenham voltado ao estado inicial.
+
+- **Dado** um ID inexistente em tela móvel
+- **Quando** o operador consulta o pedido
+- **Então** recebe um alerta legível e pode corrigir o ID sem enviar nova admissão.
 
 ## Critérios de aceite
 
@@ -55,8 +85,11 @@ A autenticação e a implantação pública ficam fora da demonstração. A pol�
 
 ## Tratamento de erros
 
-| Falha | Resultado observável | Estado e recovery |
+| Falha | Resultado observável | Estado e recuperação |
 | --- | --- | --- |
 | ID desconhecido ou entrada inválida | Mensagem de consulta ou validação | Corrigir o campo e tentar de novo |
 | Pendência já consumida | Conflito sem nova concessão | Reconsultar pelo ID atual |
 | Conexão perdida durante uma escrita | Resultado incerto, sem repetição automática | Conferir o pedido conhecido e o estado antes de repetir |
+| Falha ao ler a trilha | O detalhe do pedido continua disponível | Recarregar a trilha sem repetir o pedido |
+| Resposta com situação de falha | A tela identifica o encerramento com erro e os efeitos já confirmados | Consultar a trilha e confrontar o estado por e-mail |
+| Configuração de falhas ou restauração sem confirmação do servidor | O painel sinaliza o erro | Atualizar a configuração e conferir o estado real antes de repetir a operação |

@@ -1,5 +1,9 @@
 # Esteira de acessos da Nimbus
 
+![Nimbus — Esteira de acessos](branding/banner.png)
+
+**Python 3.12 · FastAPI · Google ADK 2.2.0 · MCP · SQLite · React · TypeScript · Docker Compose · Playwright**
+
 Uma admissão ou um desligamento começa com uma frase do RH. A API devolve o pedido quando ele termina ou quando precisa de uma resposta humana. A política define o que conceder. O agente Gemini só interpreta o texto.
 
 ## Arquitetura
@@ -34,13 +38,13 @@ flowchart TD
 ```
 
 1. [A API](esteira/api.py) monta as dependências. As [rotas](esteira/routes/pedidos.py) recebem o corpo validado pelos esquemas Pydantic. [Pedidos](esteira/controllers/pedidos.py) usa o [repositório de sessões](esteira/repositories/pedidos.py) para criar uma sessão por ID e executa o `Runner` da `App`. O consumidor percorre a execução até a pausa ou o fim.
-2. [O agente](esteira/agents/leitor.py) extrai tipo, pessoa, time, cargo e nível. Usa `output_schema=Pedido` e não possui ferramentas de escrita. O ADK pode omitir campos nulos ao validar a saída de um agente. Os campos aceitam ausência no esquema para que o nó seguinte consiga perguntar ao RH.
+2. [O agente](esteira/agents/leitor.py) extrai tipo, pessoa, time, cargo e nível. Usa a [instrução versionada](esteira/config/prompts/ler_pedido.txt), `output_schema=Pedido` e não possui ferramentas de escrita. O ADK pode omitir campos nulos ao validar a saída de um agente. Os campos aceitam ausência no esquema para que o nó seguinte consiga perguntar ao RH.
 3. A [validação](esteira/validators/diretorio.py) usa a consulta ao [diretório MCP](esteira/integrations/diretorio_mcp.py), por meio de `consultar_time` e `listar_cargos` na admissão e `consultar_colaborador` no desligamento. Um dado inválido gera `RequestInput`. O nó `complementar` encaminha o campo pedido e a resposta ao leitor. A correção preserva os demais dados confirmados.
 4. Os nós `admitir` e `desligar` preparam o trabalho de cada sistema. A junção dos quatro ramos antecede a aprovação. Assim, quando o RH recebe uma pendência de gestor, já pode conferir todos os acessos comuns.
 5. A API retoma a execução por uma `FunctionResponse` chamada `adk_request_input`, com o ID da interrupção. A decisão usa um booleano. A aprovação volta ao mesmo conjunto de ramos com um lote menor. A recusa segue diretamente para o fim.
 6. [Auditoria](esteira/observability/auditoria.py) lê os eventos persistidos. A saída estruturada do agente nem sempre chega ao plugin em `event.output`. Por isso o nó de validação registra o pedido no estado. O plugin anexa o pedido e as tentativas HTTP aos eventos. A trilha inclui perguntas, respostas e o gestor responsável pela decisão.
 
-O [desenho de arquitetura](docs/design/architecture.md) detalha as fronteiras. O [PRD](docs/prd/index.md) e o [contrato de verificação](docs/specs/F01-esteira-de-acessos/contract.md) relacionam cada critério ao resultado esperado.
+O [desenho de arquitetura](docs/design/architecture.md) detalha as fronteiras e os [ADRs](docs/adr/README.md) registram as decisões e seus trade-offs. O [PRD](docs/prd/index.md) e o [contrato de verificação](docs/specs/F01-esteira-de-acessos/contract.md) relacionam cada critério ao resultado esperado.
 
 ### Organização do repositório
 
@@ -49,7 +53,12 @@ esteira/              Backend Python que implementa o desafio
   tests/              Testes próprios do backend
 frontend/             Painel operacional React e testes próprios
 infra/                Composição Docker do conjunto
-tests/e2e/            Jornadas QA do sistema completo
+tests/
+  e2e/                Jornadas QA do sistema completo
+  evidencias/         Capturas, provas e relatório HTML
+branding/             Identidade visual do produto
+.harness/             Skills e guidelines versionadas
+scripts/              Entradas do harness para setup, saúde e gates
 dados/                Política e diretório fornecidos
 nimbus/               Simuladores, servidor MCP e verificador fornecidos
 testes/               Suíte original dos simuladores
@@ -72,6 +81,7 @@ esteira/
   models/           Pedido e acesso
   policies/         Política de acessos
   agents/           Leitor Gemini
+  config/prompts/   Instrução versionada do leitor
   workflows/        Grafo ADK e ramos
   integrations/     Clientes MCP e HTTP
   observability/    Auditoria
@@ -146,7 +156,7 @@ curl -sS "http://localhost:8000/pedidos/$PEDIDO/trilha"
 
 Para a pendência de gestor, envie `{"aprovado":true}` ou `{"aprovado":false}` no campo `resposta`. Para testar a retomada, pare apenas a API com Ctrl+C e suba-a com o mesmo comando. Preserve `var/pedidos.sqlite3` e os dois serviços da Nimbus. O diretório registra consultas em `var/diretorio-consultas.log`.
 
-A suíte padrão roda com `uv run pytest`. Para incluir as integrações locais, use `TESTAR_MCP=1 TESTAR_NIMBUS=1 uv run pytest` com os simuladores dedicados ativos. Esses testes criam acessos fictícios e controlam apenas a saída do modelo nos cenários da API. O teste completo de interpretação usa o Gemini real pelo comando de inicialização acima.
+A suíte padrão roda com `uv run pytest`. O comando `make test-oficial` executa diretamente `testes/`, a suíte intocada do starter. `make test` inclui também os testes próprios do backend e do frontend. Para incluir as integrações locais, use `TESTAR_MCP=1 TESTAR_NIMBUS=1 uv run pytest` com os simuladores dedicados ativos. Esses testes criam acessos fictícios e controlam apenas a saída do modelo nos cenários da API. O teste completo de interpretação usa o Gemini real pelo comando de inicialização acima.
 
 ### Painel operacional e execução com Docker
 
@@ -163,7 +173,7 @@ Abra o [painel operacional](http://127.0.0.1:18086) ou o [Swagger](http://127.0.
 
 ### QA de ponta a ponta
 
-Os testes próprios da API estão em `esteira/tests/`, e os testes do frontend em `frontend/tests/`. Os testes gerais em `tests/e2e/` executam jornadas reais pelo navegador e conferem os efeitos na API e nos serviços simulados com o verificador original. As capturas e resultados ficam em um diretório externo ao repositório.
+Os testes próprios da API estão em `esteira/tests/`, e os testes do frontend em `frontend/tests/`. Os testes gerais em `tests/e2e/` executam jornadas reais pelo navegador e conferem os efeitos na API e nos serviços simulados com o verificador original. A [documentação de evidências](tests/evidencias/index.html) apresenta cada caso, seu resultado observado e as capturas da rodada validada. As novas execuções geram resultados brutos em `tests/evidencias/execucoes/`, ignorado pelo Git. O conjunto publicado reúne exclusivamente as provas de demonstração revisadas.
 
 Prepare um projeto Compose descartável, mantendo as portas separadas de qualquer instância em uso. Com a chave já configurada no ambiente e Node.js 22, uv e Docker disponíveis:
 
@@ -178,10 +188,14 @@ export NIMBUS_QA_ISOLADO=1
 export NIMBUS_QA_FRONTEND=http://127.0.0.1:18096
 export NIMBUS_QA_API=http://127.0.0.1:28080
 export NIMBUS_QA_SISTEMAS=http://127.0.0.1:28180
-export NIMBUS_QA_EVIDENCIAS="$HOME/.local/state/nimbus-qa"
+export NIMBUS_QA_EVIDENCIAS="$PWD/tests/evidencias/execucoes/qa-manual"
 export NIMBUS_QA_REINICIO='["docker","compose","--env-file","/dev/null","-f","infra/compose.yaml","restart","--no-deps","backend"]'
 make test-e2e
 make down
 ```
 
 A suíte reinicializa os simuladores selecionados pelo operador, usa Gemini real e reinicia somente o serviço de backend durante a aprovação. Use um projeto Compose destinado aos testes. As jornadas verificam os efeitos externos independentemente do estado exibido na tela. O [contrato oficial F01](docs/specs/F01-esteira-de-acessos/contract.md) permanece a referência para os 27 critérios do exercício.
+
+### Desenvolvimento e evolução
+
+Depois de instalar as dependências com `./scripts/init.sh setup`, use `make gates` para as verificações locais e `./scripts/init.sh health` para a saúde dos serviços ativos. O setup ativa o pre-commit versionado em `.harness/hooks/`, que verifica a integridade do starter e executa `make test-oficial` antes de cada commit. Se já houver um hook local, ele será preservado. Para o QA completo, configure um ambiente descartável e execute `make test-e2e`. As decisões de evolução estão nos [ADRs](docs/adr/README.md) e o histórico de mudanças está no [CHANGELOG](CHANGELOG.md).

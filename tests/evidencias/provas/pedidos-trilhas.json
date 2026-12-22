@@ -1,0 +1,2083 @@
+[
+  {
+    "pedido": {
+      "pedido_id": "76fe6670-5b6f-4e84-afcf-ce8eec546591",
+      "situacao": "aguardando_resposta",
+      "pendencia": {
+        "id": "bc01ad05-c0ec-4f52-9957-57e3942e446f",
+        "mensagem": "Sofia Arantes aprova os acessos sensíveis de Daniela Torres?",
+        "tipo": "aprovacao",
+        "gestor": {
+          "id": "g3",
+          "nome": "Sofia Arantes",
+          "email": "sofia.arantes@nimbus.dev"
+        },
+        "acessos": [
+          {
+            "sistema": "github",
+            "recurso": "infraestrutura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-producao"
+          }
+        ]
+      },
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Daniela Torres",
+        "time": "plataforma",
+        "cargo": "engenheiro-de-software",
+        "nivel": "senior"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "infra-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "github",
+            "recurso": "plataforma"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:20:42.569299+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Daniela Torres",
+          "time": "plataforma",
+          "cargo": "engenheiro-de-software",
+          "nivel": "senior"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:42.616888+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=daniela.torres@nimbus.dev",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:43.414242+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "PUT",
+          "caminho": "/github/times/plataforma/membros/daniela.torres@nimbus.dev",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:43.415012+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:43.417467+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:43.423646+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:43.427741+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=daniela.torres@nimbus.dev",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:44.224638+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:44.233281+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "infra-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:44.237909+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=daniela.torres@nimbus.dev",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:45.029956+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "plataforma",
+          "metodo": "POST",
+          "caminho": "/chat/canais/plataforma/membros",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:45.043082+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "daniela.torres@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:45.066881+00:00",
+        "etapa": "pedido_aprovacao",
+        "detalhe": {
+          "id": "bc01ad05-c0ec-4f52-9957-57e3942e446f",
+          "mensagem": "Sofia Arantes aprova os acessos sensíveis de Daniela Torres?",
+          "tipo": "aprovacao",
+          "gestor": {
+            "id": "g3",
+            "nome": "Sofia Arantes",
+            "email": "sofia.arantes@nimbus.dev"
+          },
+          "acessos": [
+            {
+              "sistema": "github",
+              "recurso": "infraestrutura"
+            },
+            {
+              "sistema": "nuvem",
+              "recurso": "deploy-producao"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "0a16a0d4-8e58-4725-8c0f-d8024a7bab9d",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Carla Mendes",
+        "time": "risco",
+        "cargo": "engenheiro-de-software",
+        "nivel": "pleno"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "risco-leitura"
+          },
+          {
+            "sistema": "github",
+            "recurso": "risco"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "risco"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:20:55.809718+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Carla Mendes",
+          "time": "risco",
+          "cargo": "engenheiro-de-software",
+          "nivel": "pleno"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:55.854072+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=carla.mendes@nimbus.dev",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:56.657557+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:56.658556+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "risco",
+          "metodo": "PUT",
+          "caminho": "/github/times/risco/membros/carla.mendes@nimbus.dev",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:56.661674+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:56.662282+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:56.667154+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=carla.mendes@nimbus.dev",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:57.466953+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:57.472598+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:57.475490+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=carla.mendes@nimbus.dev",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:58.274001+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "risco",
+          "metodo": "POST",
+          "caminho": "/chat/canais/risco/membros",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:20:58.283975+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "risco-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "carla.mendes@nimbus.dev",
+          "status": 201
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "d750b9c0-c802-4e89-b841-be0eeb28b659",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Rodrigo Salles",
+        "cargo": "analista-de-produto",
+        "nivel": "pleno",
+        "time": "dados"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "dados-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "github",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:21:01.118079+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Rodrigo Salles",
+          "time": null,
+          "cargo": "analista de produto",
+          "nivel": "pleno"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:01.138100+00:00",
+        "etapa": "pergunta_rh",
+        "detalhe": {
+          "id": "7c1471d6-f3e4-4ec1-ac95-6de170ce51db",
+          "mensagem": "Qual é o time da pessoa?",
+          "tipo": "dado_faltante",
+          "campo": "time"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:01.676673+00:00",
+        "etapa": "resposta_rh",
+        "detalhe": {
+          "pendencia_id": "7c1471d6-f3e4-4ec1-ac95-6de170ce51db",
+          "texto": "É do time Jurídico"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:15.286727+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Rodrigo Salles",
+          "time": "Jurídico",
+          "cargo": "analista de produto",
+          "nivel": "pleno"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:15.293082+00:00",
+        "etapa": "pergunta_rh",
+        "detalhe": {
+          "id": "64d68aa0-3001-4239-bc5c-bb76e2010abf",
+          "mensagem": "Qual é o time da pessoa?",
+          "tipo": "dado_faltante",
+          "campo": "time"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:15.554079+00:00",
+        "etapa": "resposta_rh",
+        "detalhe": {
+          "pendencia_id": "64d68aa0-3001-4239-bc5c-bb76e2010abf",
+          "texto": "É do time de Dados"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:16.697103+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Rodrigo Salles",
+          "time": "dados",
+          "cargo": "analista-de-produto",
+          "nivel": "pleno"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:16.753081+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=rodrigo.salles@nimbus.dev",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:17.552616+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "dados",
+          "metodo": "PUT",
+          "caminho": "/github/times/dados/membros/rodrigo.salles@nimbus.dev",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:17.556426+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:17.556946+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:17.559231+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "dados-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:17.563163+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=rodrigo.salles@nimbus.dev",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:18.362503+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "POST",
+          "caminho": "/chat/canais/dados/membros",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:18.368105+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:18.371075+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=rodrigo.salles@nimbus.dev",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:19.167221+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:19.175709+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "rodrigo.salles@nimbus.dev",
+          "status": 201
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "dd56a451-204e-4737-aac3-95d09eb5ff6f",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Beatriz Nunes",
+        "time": "plataforma",
+        "cargo": "engenheiro-de-software",
+        "nivel": "senior"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "infra-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "github",
+            "recurso": "plataforma"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:21:29.890772+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Beatriz Nunes",
+          "time": "plataforma",
+          "cargo": "engenheiro-de-software",
+          "nivel": "senior"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:29.950660+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=beatriz.nunes@nimbus.dev",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:30.756208+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:30.756895+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "PUT",
+          "caminho": "/github/times/plataforma/membros/beatriz.nunes@nimbus.dev",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:30.757403+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:30.761102+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:30.766731+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=beatriz.nunes@nimbus.dev",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:31.566803+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:31.574000+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "infra-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:31.578107+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=beatriz.nunes@nimbus.dev",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:32.371818+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "plataforma",
+          "metodo": "POST",
+          "caminho": "/chat/canais/plataforma/membros",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:32.383569+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "beatriz.nunes@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:32.409285+00:00",
+        "etapa": "pedido_aprovacao",
+        "detalhe": {
+          "id": "01a3cdec-a963-4393-bdde-0d871ffc5ef0",
+          "mensagem": "Sofia Arantes aprova os acessos sensíveis de Beatriz Nunes?",
+          "tipo": "aprovacao",
+          "gestor": {
+            "id": "g3",
+            "nome": "Sofia Arantes",
+            "email": "sofia.arantes@nimbus.dev"
+          },
+          "acessos": [
+            {
+              "sistema": "github",
+              "recurso": "infraestrutura"
+            },
+            {
+              "sistema": "nuvem",
+              "recurso": "deploy-producao"
+            }
+          ]
+        }
+      },
+      {
+        "horario": "2026-12-22T14:21:32.838817+00:00",
+        "etapa": "decisao_gestor",
+        "detalhe": {
+          "pendencia_id": "01a3cdec-a963-4393-bdde-0d871ffc5ef0",
+          "aprovado": false,
+          "gestor": {
+            "id": "g3",
+            "nome": "Sofia Arantes",
+            "email": "sofia.arantes@nimbus.dev"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "f2025edd-20f9-4412-b1ad-5040296a817e",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Tiago Prado",
+        "time": "plataforma",
+        "cargo": "engenheiro-de-software",
+        "nivel": "senior"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "infra-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "github",
+            "recurso": "plataforma"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "plataforma"
+          },
+          {
+            "sistema": "github",
+            "recurso": "infraestrutura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-producao"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:22:01.021843+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Tiago Prado",
+          "time": "plataforma",
+          "cargo": "engenheiro-de-software",
+          "nivel": "senior"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.065262+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.869375+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "PUT",
+          "caminho": "/github/times/plataforma/membros/tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.869789+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.872012+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.873293+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:01.876703+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:02.677387+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:02.681888+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "infra-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:02.685580+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:03.482860+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "plataforma",
+          "metodo": "POST",
+          "caminho": "/chat/canais/plataforma/membros",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:03.490224+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:03.519607+00:00",
+        "etapa": "pedido_aprovacao",
+        "detalhe": {
+          "id": "d6bb037f-3637-4891-b0ad-162ecc33a697",
+          "mensagem": "Sofia Arantes aprova os acessos sensíveis de Tiago Prado?",
+          "tipo": "aprovacao",
+          "gestor": {
+            "id": "g3",
+            "nome": "Sofia Arantes",
+            "email": "sofia.arantes@nimbus.dev"
+          },
+          "acessos": [
+            {
+              "sistema": "github",
+              "recurso": "infraestrutura"
+            },
+            {
+              "sistema": "nuvem",
+              "recurso": "deploy-producao"
+            }
+          ]
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:12.679575+00:00",
+        "etapa": "decisao_gestor",
+        "detalhe": {
+          "pendencia_id": "d6bb037f-3637-4891-b0ad-162ecc33a697",
+          "aprovado": true,
+          "gestor": {
+            "id": "g3",
+            "nome": "Sofia Arantes",
+            "email": "sofia.arantes@nimbus.dev"
+          }
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:12.870637+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:13.669746+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "infraestrutura",
+          "metodo": "PUT",
+          "caminho": "/github/times/infraestrutura/membros/tiago.prado@nimbus.dev",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:13.675531+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-producao",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "tiago.prado@nimbus.dev",
+          "status": 201
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "ed57b87a-9ba8-4e93-a64c-5acf7dceee22",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "admissao",
+        "pessoa": "Renata Duarte",
+        "time": "pagamentos",
+        "cargo": "analista-de-produto",
+        "nivel": "junior"
+      },
+      "acessos": {
+        "criados": [
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "github",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "pagamentos-leitura"
+          },
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          }
+        ],
+        "revogados": []
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:22:17.593043+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "admissao",
+          "pessoa": "Renata Duarte",
+          "time": "pagamentos",
+          "cargo": "analista-de-produto",
+          "nivel": "junior"
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:17.641773+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=renata.duarte@nimbus.dev",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.433200+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "pagamentos",
+          "metodo": "PUT",
+          "caminho": "/github/times/pagamentos/membros/renata.duarte@nimbus.dev",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.433826+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "POST",
+          "caminho": "/email/contas",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.441958+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.446849+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 504
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.551553+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=renata.duarte@nimbus.dev",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:18.555966+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=renata.duarte@nimbus.dev",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:19.350460+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:19.360875+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "pagamentos-leitura",
+          "metodo": "POST",
+          "caminho": "/nuvem/papeis",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:20.357084+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:21.563807+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:22.371550+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "POST",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 201
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:23.178487+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "pagamentos",
+          "metodo": "POST",
+          "caminho": "/chat/canais/pagamentos/membros",
+          "email": "renata.duarte@nimbus.dev",
+          "status": 201
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "f7e26753-2a0c-46f4-9e8b-07263ddad1e2",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "desligamento",
+        "pessoa": "Marcos Vieira"
+      },
+      "acessos": {
+        "criados": [],
+        "revogados": [
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "github",
+            "recurso": "pagamentos"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "pagamentos-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-producao"
+          },
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          }
+        ]
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:22:25.686279+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "desligamento",
+          "pessoa": "Marcos Vieira",
+          "time": null,
+          "cargo": null,
+          "nivel": null
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.724900+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "dados",
+          "metodo": "GET",
+          "caminho": "/github/times/dados/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.734772+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "infraestrutura",
+          "metodo": "GET",
+          "caminho": "/github/times/infraestrutura/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.740162+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "GET",
+          "caminho": "/email/contas",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.743487+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.747537+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "GET",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:25.748646+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "pagamentos",
+          "metodo": "GET",
+          "caminho": "/github/times/pagamentos/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.547884+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.549639+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-1",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.553679+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/avisos/membros/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.555226+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "pagamentos",
+          "metodo": "DELETE",
+          "caminho": "/github/times/pagamentos/membros/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.556931+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "GET",
+          "caminho": "/chat/canais/dados/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.558662+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "GET",
+          "caminho": "/github/times/plataforma/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.560328+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "GET",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:26.561997+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "risco",
+          "metodo": "GET",
+          "caminho": "/github/times/risco/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:27.354308+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "pagamentos-leitura",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-2",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:27.364236+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/geral/membros/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:27.368253+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "pagamentos",
+          "metodo": "GET",
+          "caminho": "/chat/canais/pagamentos/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:28.158691+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-3",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:28.173229+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "pagamentos",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/pagamentos/membros/marcos.vieira@nimbus.dev",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:28.177071+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "plataforma",
+          "metodo": "GET",
+          "caminho": "/chat/canais/plataforma/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:28.181333+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "risco",
+          "metodo": "GET",
+          "caminho": "/chat/canais/risco/membros",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:28.963909+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-producao",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-4",
+          "email": "marcos.vieira@nimbus.dev",
+          "status": 204
+        }
+      }
+    ]
+  },
+  {
+    "pedido": {
+      "pedido_id": "326bcd1c-4e15-43a9-9d8d-ddbcdf4ec1a9",
+      "situacao": "concluido",
+      "pendencia": null,
+      "pedido": {
+        "tipo": "desligamento",
+        "pessoa": "Priscila Alencar"
+      },
+      "acessos": {
+        "criados": [],
+        "revogados": [
+          {
+            "sistema": "chat",
+            "recurso": "avisos"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "chat",
+            "recurso": "geral"
+          },
+          {
+            "sistema": "github",
+            "recurso": "dados"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "leitura-basica"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "dados-leitura"
+          },
+          {
+            "sistema": "nuvem",
+            "recurso": "deploy-homolog"
+          },
+          {
+            "sistema": "email",
+            "recurso": "conta"
+          }
+        ]
+      }
+    },
+    "trilha": [
+      {
+        "horario": "2026-12-22T14:22:31.136063+00:00",
+        "etapa": "pedido_estruturado",
+        "detalhe": {
+          "tipo": "desligamento",
+          "pessoa": "Priscila Alencar",
+          "time": null,
+          "cargo": null,
+          "nivel": null
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.170268+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "GET",
+          "caminho": "/email/contas",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.173772+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "dados",
+          "metodo": "GET",
+          "caminho": "/github/times/dados/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.176792+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "GET",
+          "caminho": "/chat/canais/avisos/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.180171+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "atribuições",
+          "metodo": "GET",
+          "caminho": "/nuvem/papeis?email=priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.980479+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.981334+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "dados",
+          "metodo": "DELETE",
+          "caminho": "/github/times/dados/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.983227+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "avisos",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/avisos/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.985081+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "infraestrutura",
+          "metodo": "GET",
+          "caminho": "/github/times/infraestrutura/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.986658+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "leitura-basica",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-5",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.988424+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "GET",
+          "caminho": "/chat/canais/dados/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.990050+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "pagamentos",
+          "metodo": "GET",
+          "caminho": "/github/times/pagamentos/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.994313+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "plataforma",
+          "metodo": "GET",
+          "caminho": "/github/times/plataforma/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:31.999152+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "github",
+          "recurso": "risco",
+          "metodo": "GET",
+          "caminho": "/github/times/risco/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:32.791852+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "dados-leitura",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-6",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:32.793301+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "dados",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/dados/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:32.797969+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "GET",
+          "caminho": "/chat/canais/geral/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:32.887507+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 503
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.597751+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "nuvem",
+          "recurso": "deploy-homolog",
+          "metodo": "DELETE",
+          "caminho": "/nuvem/papeis/atr-7",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.602961+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "geral",
+          "metodo": "DELETE",
+          "caminho": "/chat/canais/geral/membros/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.607707+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "pagamentos",
+          "metodo": "GET",
+          "caminho": "/chat/canais/pagamentos/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.612112+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "plataforma",
+          "metodo": "GET",
+          "caminho": "/chat/canais/plataforma/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.616135+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "chat",
+          "recurso": "risco",
+          "metodo": "GET",
+          "caminho": "/chat/canais/risco/membros",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 200
+        }
+      },
+      {
+        "horario": "2026-12-22T14:22:33.893390+00:00",
+        "etapa": "chamada_sistema",
+        "detalhe": {
+          "sistema": "email",
+          "recurso": "conta",
+          "metodo": "DELETE",
+          "caminho": "/email/contas/priscila.alencar@nimbus.dev",
+          "email": "priscila.alencar@nimbus.dev",
+          "status": 204
+        }
+      }
+    ]
+  }
+]

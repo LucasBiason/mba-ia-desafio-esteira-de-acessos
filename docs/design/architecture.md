@@ -94,7 +94,7 @@ O proxy local do frontend encaminha os caminhos autorizados aos respectivos serv
 | Rotas | Receber pedidos, consultar resultados e traduzir erros para os códigos HTTP do contrato | FastAPI, esquemas Pydantic de entrada | [routes/pedidos.py](../../esteira/routes/pedidos.py) |
 | Controller | Coordenar a criação, retomada, consulta e execução de pedidos | Runner ADK e contrato de repositório | [controllers/pedidos.py](../../esteira/controllers/pedidos.py) |
 | Modelos | Representar o pedido estruturado e identificar o sistema e recurso de acesso | Dados tipados | [pedido.py](../../esteira/models/pedido.py), [acesso.py](../../esteira/models/acesso.py) |
-| Leitor | Extrair tipo, pessoa, time, cargo e nível do texto do RH | Gemini e esquema estruturado `Pedido` | [agents/leitor.py](../../esteira/agents/leitor.py) |
+| Leitor | Extrair tipo, pessoa, time, cargo e nível do texto do RH | Gemini e esquema estruturado `Pedido` | [agents/leitor.py](../../esteira/agents/leitor.py), [instrução](../../esteira/config/prompts/ler_pedido.txt) |
 | Validação de diretório | Conferir os campos extraídos, identificar o gestor e resolver o cadastro de um desligamento | Consultas de leitura | [validators/diretorio.py](../../esteira/validators/diretorio.py) |
 | Validação de pendência | Conferir se o ID e a forma da resposta correspondem à espera atual | Estado persistido do pedido | [validators/pendencia.py](../../esteira/validators/pendencia.py) |
 | Cliente de diretório | Abrir a sessão MCP e encaminhar consultas ao diretório fornecido | MCP Streamable HTTP | [integrations/diretorio_mcp.py](../../esteira/integrations/diretorio_mcp.py) |
@@ -305,14 +305,18 @@ O identificador do pedido liga a consulta de situação à trilha cronológica. 
 | Decisão | Origem | Estado | ADR ou justificativa sem ADR |
 | --- | --- | --- | --- |
 | ADK, Gemini, MCP e quatro sistemas | Enunciado | Obrigatória | A escolha é parte do contrato do exercício |
-| SQLite para a sessão local | Retomada em espera humana | Proposta | Candidata a ADR se o projeto evoluir para outro ambiente |
-| Execução sequencial por recurso dentro de cada sistema | Sem chave na nuvem | Proposta | A regra está vinculada ao simulador fornecido |
+| Interpretação do pedido e política separadas | Regras de acesso verificáveis | Aceita | [ADR-0001](../adr/ADR-0001-separar-interpretacao-e-politica.md) |
+| SQLite para a sessão local | Retomada em espera humana | Aceita | [ADR-0002](../adr/ADR-0002-persistir-sessoes-em-sqlite.md) |
+| Paralelismo entre sistemas, sequência dentro de cada ramo | Conciliação das escritas e retentativas | Aceita | [ADR-0003](../adr/ADR-0003-executar-sistemas-em-paralelo.md) |
+| Painel na mesma origem por proxy | Limite explícito dos endpoints locais | Aceita | [ADR-0004](../adr/ADR-0004-isolar-painel-na-mesma-origem.md) |
+| Gateway do diretório no Compose | Transporte MCP compatível com o starter | Aceita | [ADR-0005](../adr/ADR-0005-adaptar-transporte-mcp-no-compose.md) |
 
 | Risco ou pendência | Impacto | Mitigação ou próxima decisão | Evidência |
 | --- | --- | --- | --- |
 | Gemini sem cota | Extração interrompida | Conferir o modelo habilitado no AI Studio | [Contrato de verificação](../specs/F01-esteira-de-acessos/contract.md) |
 | Escritas concorrentes externas | Uma leitura pode ficar desatualizada | Manter o cenário de um escritor previsto no exercício | Registro sem duplicação |
 | Perda do arquivo de sessão | Histórico irrecuperável | Preservar o diretório de estado entre reinícios | Mesmo pedido e trilha antes e depois |
+| Restauração dos simuladores durante espera humana | Os acessos comuns já concedidos podem desaparecer, embora o pedido continue persistido | Finalizar ou abandonar pedidos pendentes antes de restaurar. Criar novo pedido após a restauração | [Contrato F02](../specs/F02-painel-operacional/contract.md) |
 
 ### Verificações realizadas
 
@@ -320,4 +324,4 @@ O modelo separa os serviços fornecidos dos componentes da aplicação e represe
 
 ### Handoff para especificação
 
-A [especificação de F01](../specs/F01-esteira-de-acessos/spec.md) detalha as decisões, as mensagens e os limites de falha que regem as integrações.
+A [especificação de F01](../specs/F01-esteira-de-acessos/spec.md) detalha as decisões, as mensagens e os limites de falha que regem as integrações. A [especificação F02](../specs/F02-painel-operacional/spec.md) descreve o painel, o proxy e as jornadas de operação.

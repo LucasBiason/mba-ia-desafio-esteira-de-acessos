@@ -1,0 +1,240 @@
+{
+  "revision": "4fbfb1144b1cbad1f7f16e66311c829ac80f2246",
+  "stats": {
+    "startTime": "2026-12-22T14:20:31.105Z",
+    "duration": 126548.341,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "case": 1,
+      "title": "seleção de exemplos, teclado e restauração preservam o contrato",
+      "test": "tests/e2e/cases/complementos.spec.mjs:43",
+      "status": "passed",
+      "duration_ms": 14179,
+      "started_at": "2026-12-22T14:20:33.146Z",
+      "criteria": "F02-AC01, AC09, SEC02",
+      "context": "O operador precisa selecionar exemplos sem gerar acessos, percorrer os controles por teclado e restaurar o ambiente de forma explícita.",
+      "steps": "Alternar os sete exemplos e verificar que nenhum pedido é aberto. Navegar com Tab a 390 e 1440 px e usar o atalho de conteúdo. Enviar admissão de Daniela Torres e percorrer as opções de decisão. Cancelar e confirmar a restauração e consultar o mesmo pedido.",
+      "expected": "Nenhum POST ao escolher exemplos; apenas um após envio. Controles alcançáveis, sem rolagem horizontal. A restauração deve limpar os simuladores e conservar o histórico da sessão.",
+      "observed": "Sete exemplos sem POST, um pedido aberto, oito comuns antes do reset. Cancelamento sem chamada e confirmação com uma chamada; Daniela ficou sem acessos, Marcos voltou ao estado original e a sessão de Daniela continuou consultável. Os botões de aprovação e recusa estavam alcançáveis pelo teclado.",
+      "screenshots": [
+        {
+          "file": "casos/01-teclado-restauracao/teclado-formulario-1440.png",
+          "caption": "Navegação por teclado no formulário desktop"
+        },
+        {
+          "file": "casos/01-teclado-restauracao/teclado-formulario-390.png",
+          "caption": "Formulário móvel com foco visível"
+        },
+        {
+          "file": "casos/01-teclado-restauracao/teclado-decisao-1440.png",
+          "caption": "Controles da aprovação no desktop"
+        },
+        {
+          "file": "casos/01-teclado-restauracao/teclado-decisao-390.png",
+          "caption": "Controles da aprovação no celular"
+        },
+        {
+          "file": "casos/01-teclado-restauracao/sessao-preservada-apos-restauracao.png",
+          "caption": "Consulta da sessão preservada após restaurar os simuladores"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "title": "admissão completa pela interface e quatro escritas em paralelo",
+      "test": "tests/e2e/cases/esteira.spec.mjs:179",
+      "status": "passed",
+      "duration_ms": 10732,
+      "started_at": "2026-12-22T14:20:47.606Z",
+      "criteria": "F01-AC05, AC10, AC20; F02-AC02",
+      "context": "Carla Mendes entra como engenheira de software plena no time de Risco. A frase está completa e o perfil não exige autorização sensível.",
+      "steps": "Restaurar somente o laboratório descartável. Escolher Carla, enviar o texto e consultar seu ID. Conferir os recursos pelo verificador original e comparar os horários das escritas nos quatro serviços.",
+      "expected": "HTTP 201, pedido concluído, oito acessos comuns, sem pendência. Escritas entre sistemas distintos devem se sobrepor.",
+      "observed": "A API exibiu concluído, oito acessos e perfil Risco/pleno. O verificador saiu com código zero. As quatro primeiras escritas compartilharam 798 ms de execução.",
+      "screenshots": [
+        {
+          "file": "casos/02-admissao-completa/00-confirmacao-restauracao.png",
+          "caption": "Confirmação antes da restauração de teste"
+        },
+        {
+          "file": "casos/02-admissao-completa/01-admissao-carla.png",
+          "caption": "Carla admitida, recursos e trilha no painel"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "title": "RH corrige dados faltantes sem concessões antecipadas",
+      "test": "tests/e2e/cases/esteira.spec.mjs:228",
+      "status": "passed",
+      "duration_ms": 20469,
+      "started_at": "2026-12-22T14:20:59.525Z",
+      "criteria": "F01-AC06, AC07, AC10; F02-AC03",
+      "context": "Rodrigo Salles é analista de produto pleno, porém o pedido não informa o time. O RH responde primeiro com um time inexistente.",
+      "steps": "Abrir Rodrigo sem time. Consultar seu estado. Responder Jurídico, conferir a nova pendência e o consolidado vazio. Responder Dados e verificar a admissão.",
+      "expected": "Aguardar sem concessões enquanto o campo está ausente ou inválido. O time Dados permite concluir com os recursos da política.",
+      "observed": "A API gerou duas perguntas com IDs diferentes, sem acesso antes da resposta válida. Com Dados, concluiu com oito acessos e verificador aprovado.",
+      "screenshots": [
+        {
+          "file": "casos/03-correcao-rh/02-pendencia-rh.png",
+          "caption": "Aguardando o time informado pelo RH"
+        },
+        {
+          "file": "casos/03-correcao-rh/03-time-invalido.png",
+          "caption": "Jurídico rejeitado, nova pendência"
+        },
+        {
+          "file": "casos/03-correcao-rh/04-time-corrigido.png",
+          "caption": "Perfil Dados confirmado e pedido concluído"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "title": "gestor recusa os sensíveis, comuns permanecem",
+      "test": "tests/e2e/cases/esteira.spec.mjs:243",
+      "status": "passed",
+      "duration_ms": 13718,
+      "started_at": "2026-12-22T14:21:20.030Z",
+      "criteria": "F01-AC12, AC13, AC14; F02-AC04",
+      "context": "Beatriz Nunes entra como engenheira de software sênior em Plataforma. Os recursos infraestrutura e deploy-producao exigem aprovação de Sofia Arantes.",
+      "steps": "Abrir o pedido, conferir a gestora e os recursos comuns. Verificar os sensíveis ausentes no simulador. Clicar em Recusar acessos e executar o verificador sem sensíveis.",
+      "expected": "Concluir o pedido com os comuns e manter os dois recursos sensíveis ausentes.",
+      "observed": "Oito acessos comuns estavam presentes e Sofia Arantes foi identificada. A recusa concluiu o pedido sem os dois sensíveis; o estado permaneceu idêntico e o verificador retornou zero.",
+      "screenshots": [
+        {
+          "file": "casos/04-recusa-gestor/05-aprovacao-pendente.png",
+          "caption": "Comuns concedidos, sensíveis reservados para a gestora"
+        },
+        {
+          "file": "casos/04-recusa-gestor/06-recusa-gestor.png",
+          "caption": "Pedido encerrado com os comuns preservados"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "title": "reiniciar API, retomar aprovação e impedir repetição",
+      "test": "tests/e2e/cases/esteira.spec.mjs:260",
+      "status": "passed",
+      "duration_ms": 40658,
+      "started_at": "2026-12-22T14:21:33.771Z",
+      "criteria": "F01-AC15, AC16, AC24, AC25; F02-AC04, X01",
+      "context": "Tiago Prado, sênior em Plataforma, aguarda os mesmos dois acessos sensíveis. O processo de backend precisa sobreviver ao reinício.",
+      "steps": "Abrir Tiago, registrar ID, pendência e trilha. Reiniciar apenas o backend Docker, consultar a mesma sessão, aprovar e reenviar a resposta pela API. Comparar os registros e o consolidado.",
+      "expected": "Mesma pendência após reiniciar, dez recursos após aprovação. Repetição HTTP 409 sem novas escritas.",
+      "observed": "A sessão e a trilha foram preservadas. O gestor aprovou e os dois sensíveis foram concedidos. O verificador aprovou dez acessos; o replay devolveu 409 e não alterou nenhum registro.",
+      "screenshots": [
+        {
+          "file": "casos/05-retomada-aprovacao/07-antes-reinicio.png",
+          "caption": "Pendência e ID antes de reiniciar o backend"
+        },
+        {
+          "file": "casos/05-retomada-aprovacao/08-apos-reinicio.png",
+          "caption": "Mesma pendência recuperada após reiniciar"
+        },
+        {
+          "file": "casos/05-retomada-aprovacao/09-aprovacao-concluida.png",
+          "caption": "Dez acessos e decisão registrada na trilha"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "title": "falhas de chat e nuvem não duplicam recursos",
+      "test": "tests/e2e/cases/esteira.spec.mjs:288",
+      "status": "passed",
+      "duration_ms": 9555,
+      "started_at": "2026-12-22T14:22:14.448Z",
+      "criteria": "F01-AC17, AC18, AC19, NFR01-AC02; F02-AC06",
+      "context": "Renata Duarte entra como analista de produto júnior em Pagamentos. O chat falha três vezes e a nuvem grava antes de responder 504.",
+      "steps": "Configurar Falhas da Renata, enviar a admissão, conferir o registro de operações e consolidado por pessoa. Validar contagens usando o verificador original.",
+      "expected": "Concluir apesar dos erros, com um único registro por canal e papel e nenhum efeito duplicado.",
+      "observed": "Renata recebeu sete acessos. O registro contém três respostas 503 do chat e uma 504 da nuvem. As retentativas encerraram com todos os recursos corretos e zero duplicações.",
+      "screenshots": [
+        {
+          "file": "casos/06-falhas-provisionamento/10-falhas-configuradas.png",
+          "caption": "Falhas simuladas por sistema"
+        },
+        {
+          "file": "casos/06-falhas-provisionamento/11-admissao-com-falhas.png",
+          "caption": "Admissão concluída e tentativas auditáveis"
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "title": "desligamentos completos, isolamento de terceiros e falhas de e-mail",
+      "test": "tests/e2e/cases/esteira.spec.mjs:303",
+      "status": "passed",
+      "duration_ms": 10774,
+      "started_at": "2026-12-22T14:22:24.031Z",
+      "criteria": "F01-AC21, AC22, AC23; F02-AC07",
+      "context": "Marcos Vieira e Priscila Alencar começam com acessos ativos. A remoção de Marcos deve preservar Priscila; a remoção seguinte sofre duas indisponibilidades de e-mail.",
+      "steps": "Desativar falhas anteriores e desligar Marcos. Comparar Priscila com seu estado inicial. Configurar Falhas da Priscila e desligá-la. Verificar o consolidado dos dois e as ocorrências HTTP.",
+      "expected": "Remover todo acesso de cada pessoa sem afetar a outra. Superar duas falhas de e-mail no segundo desligamento.",
+      "observed": "Marcos teve nove recursos revogados e Priscila permaneceu intacta. Priscila teve oito revogações após duas respostas 503 do e-mail. Ambos terminaram com o consolidado vazio e verificadores em zero.",
+      "screenshots": [
+        {
+          "file": "casos/07-desligamentos/12-desligamento-marcos.png",
+          "caption": "Revogações de Marcos"
+        },
+        {
+          "file": "casos/07-desligamentos/13-desligamento-priscila.png",
+          "caption": "Revogações de Priscila apesar da falha temporária"
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "title": "trilha, estado consolidado e códigos de erro do contrato",
+      "test": "tests/e2e/cases/esteira.spec.mjs:319",
+      "status": "passed",
+      "duration_ms": 1268,
+      "started_at": "2026-12-22T14:22:34.829Z",
+      "criteria": "F01-AC24, AC25, AC26; F02-AC05, X01",
+      "context": "O auditor precisa reconstruir a admissão de Tiago a partir da sessão persistida, conferir o estado dos recursos e distinguir pedidos inexistentes de dados inválidos.",
+      "steps": "Consultar Tiago pelo ID. Conferir eventos da trilha, ordem da decisão e das concessões. Consultar o e-mail no painel de simuladores. Exercitar três rotas com ID desconhecido e envio de texto em branco.",
+      "expected": "Trilha contém os dados e efeitos em ordem, o consolidado apresenta os sensíveis autorizados, IDs inexistentes retornam 404 e entrada inválida retorna 422.",
+      "observed": "Trilha com 17 eventos: decisão no evento 14 e concessões sensíveis nos eventos 16 e 17. Estado mostrou infraestrutura e deploy-producao, três HTTP 404 e um HTTP 422 conferidos.",
+      "screenshots": [
+        {
+          "file": "casos/08-auditoria-contrato/14-trilha-auditoria.png",
+          "caption": "Trilha cronológica do pedido de Tiago"
+        },
+        {
+          "file": "casos/08-auditoria-contrato/15-acessos-consolidados.png",
+          "caption": "Recursos efetivos conferidos no simulador"
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "title": "interface móvel e estado de erro de consulta",
+      "test": "tests/e2e/cases/esteira.spec.mjs:348",
+      "status": "passed",
+      "duration_ms": 1402,
+      "started_at": "2026-12-22T14:22:36.123Z",
+      "criteria": "F02-AC08, AC09",
+      "context": "O operador consulta o pedido em um celular, informa um ID inválido e perde a conexão temporariamente.",
+      "steps": "Usar viewport 390 × 844, consultar Tiago e verificar ausência de rolagem horizontal. Abrir um novo formulário, pesquisar ID inexistente, simular rede offline, restaurar conexão e consultar novamente.",
+      "expected": "Interface utilizável em viewport estreita, mensagem clara no 404, sem indicar conclusão falsa e com possibilidade de recuperar a consulta.",
+      "observed": "Consulta válida exibida em tela móvel sem overflow. Alerta de pedido não encontrado após 404. A consulta após restabelecer a rede recuperou o pedido original.",
+      "screenshots": [
+        {
+          "file": "casos/09-mobile-erros/16-pedido-mobile.png",
+          "caption": "Pedido e trilha adaptados ao celular"
+        },
+        {
+          "file": "casos/09-mobile-erros/17-erro-consulta-mobile.png",
+          "caption": "Mensagem de pedido não encontrado"
+        }
+      ]
+    }
+  ]
+}
