@@ -58,7 +58,7 @@ pyproject.toml        Configuração uv e comandos de distribuição
 uv.lock               Versões resolvidas das dependências
 ```
 
-A aplicação mantém os três processos do contrato oficial. O backend roda na porta 8000, o simulador HTTP na 8100 e o diretório MCP na 8765. O painel React é um quarto serviço opcional, acessível por padrão na porta 18086 com a composição Docker. Os três diretórios fornecidos pelo exercício, `dados/`, `nimbus/` e `testes/`, conservam a estrutura e o conteúdo originais. Dentro do backend, as pastas identificam responsabilidades da aplicação, com o ponto de entrada de composição em `esteira/api.py`. O contrato de entrega exige a API e a execução com uv na raiz, com o Swagger disponível para exploração local.
+A aplicação mantém os três processos do contrato oficial. O backend roda na porta 8000, o simulador HTTP na 8100 e o diretório MCP na 8765. O painel React é um quarto serviço de produto opcional, acessível por padrão na porta 18086 com a composição Docker. Nessa composição, um proxy de transporte conecta a rede interna ao diretório original, que conserva seu bind em loopback. Os três diretórios fornecidos pelo exercício, `dados/`, `nimbus/` e `testes/`, conservam a estrutura e o conteúdo originais. Dentro do backend, as pastas identificam responsabilidades da aplicação, com o ponto de entrada de composição em `esteira/api.py`. O contrato de entrega exige a API e a execução com uv na raiz, com o Swagger disponível para exploração local.
 
 ```text
 esteira/

@@ -72,7 +72,8 @@ flowchart LR
     subgraph DOCKER[Ambiente local com Compose]
       F -->|/api/pedidos| API[API Python]
       F -->|/simuladores/admin| S[Simuladores HTTP]
-      API -->|MCP| M[Diretório MCP]
+      API -->|MCP Streamable HTTP| G[Proxy do diretório]
+      G -->|HTTP loopback| M[Diretório MCP]
       API -->|HTTP| S
       API -->|Sessões| DB[(SQLite)]
       M -->|Consultas| LOG[(Log MCP)]
@@ -83,7 +84,7 @@ flowchart LR
     QA -->|Estado e registro| S
 ```
 
-O proxy local do frontend encaminha os caminhos autorizados aos respectivos serviços. O navegador usa uma origem só, e o processo da API recebe a credencial do Gemini. A composição opcional guarda o SQLite e o log MCP em volumes próprios. Os endereços publicados são restritos ao loopback. A execução original com os três comandos uv também está disponível.
+O proxy local do frontend encaminha os caminhos autorizados aos respectivos serviços. O navegador usa uma origem só, e o processo da API recebe a credencial do Gemini. A composição opcional guarda o SQLite e o log MCP em volumes próprios. O proxy do diretório recebe as chamadas MCP na rede privada e encaminha ao servidor oficial pelo loopback, respeitando a proteção do cabeçalho Host e a transmissão das respostas. A API continua usando um cliente MCP pelo protocolo de rede. Os endereços publicados são restritos ao loopback. A execução original com os três comandos uv também está disponível.
 
 ## 3. Componentes e responsabilidades
 

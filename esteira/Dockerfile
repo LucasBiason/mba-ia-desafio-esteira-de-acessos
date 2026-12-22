@@ -11,7 +11,6 @@ RUN useradd --system --create-home nimbus && mkdir var && chown nimbus:nimbus va
 COPY --from=dependencias /app/.venv .venv
 COPY dados/ dados/
 COPY nimbus/ nimbus/
-COPY infra/simuladores/ infra/simuladores/
 COPY esteira/ esteira/
 USER nimbus
 ENTRYPOINT ["/app/esteira/entrypoint.sh"]

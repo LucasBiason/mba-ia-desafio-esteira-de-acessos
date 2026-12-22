@@ -6,5 +6,4 @@
 !nimbus/**/*.py
 !esteira/**/*.py
 !esteira/entrypoint.sh
-!infra/simuladores/diretorio.py
 esteira/tests/
