@@ -1,0 +1,53 @@
+{
+  "skill": "sdd-design-docs",
+  "evals": [
+    {
+      "id": "dd-01",
+      "prompt": "estruturar a arquitetura geral do sistema e desenhar o HLD em docs/design",
+      "expected_trigger": true,
+      "description": "High Level Design geral"
+    },
+    {
+      "id": "dd-02",
+      "prompt": "mapear integracoes externas e servicos gerando diagramas C4 context e container",
+      "expected_trigger": true,
+      "description": "C4 Context e Container"
+    },
+    {
+      "id": "dd-03",
+      "prompt": "modelar entidades de dominio e agregados DDD com er diagram antes das especificacoes",
+      "expected_trigger": true,
+      "description": "Modelagem de dados conceitual"
+    },
+    {
+      "id": "dd-04",
+      "prompt": "fazer a especificacao tecnica detalhada de feature individual com steps SI",
+      "expected_trigger": false,
+      "description": "Especificação técnica de feature pertence à sdd-spec"
+    },
+    {
+      "id": "dd-05",
+      "prompt": "registrar decisao arquitetural pontual com trade-offs em MADR",
+      "expected_trigger": true,
+      "description": "ADR é um modo interno de design docs"
+    },
+    {
+      "id": "dd-06",
+      "prompt": "fazer levantamento de requisitos de produto e problemas de negocio",
+      "expected_trigger": false,
+      "description": "Trap: requisitos pertencem ao sdd-prd"
+    },
+    {
+      "id": 1,
+      "prompt": "Gere um diagrama de fluxo de dados da movimentação de equipamentos.",
+      "expected_trigger": true,
+      "description": "Pedido de diagrama arquitetural usado no tutorial de Design Docs."
+    },
+    {
+      "id": 2,
+      "prompt": "Crie o diagrama de entidade relacionamento entre locais, equipamentos e movimentações.",
+      "expected_trigger": true,
+      "description": "Pedido de diagrama arquitetural usado no tutorial de Design Docs."
+    }
+  ]
+}

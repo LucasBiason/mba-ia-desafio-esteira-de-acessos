@@ -1,0 +1,198 @@
+{
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
+  "source": "Juiz independente em clone limpo da revisão indicada: 27 critérios públicos e 5 controles adicionais. Aceite humano pendente.",
+  "results": [
+    {
+      "criterion": "F01-AC01",
+      "test": "E2E-NIMBUS-01",
+      "status": "passed",
+      "observed": "O clone limpo recebeu uv sync com Google ADK 2.2.0 fixado e instalado."
+    },
+    {
+      "criterion": "F01-AC02",
+      "test": "E2E-NIMBUS-02",
+      "status": "passed",
+      "observed": "OpenAPI respondeu 200 na porta 8000 em 127.0.0.2, pedido inexistente 404. Fluxo nas portas isoladas 28000, 28100 e 28765. Marcos e Priscila passaram na verificação inicial."
+    },
+    {
+      "criterion": "F01-AC03",
+      "test": "E2E-NIMBUS-03",
+      "status": "passed",
+      "observed": "As árvores dados, nimbus e testes coincidem com a revisão base 9acdff9 e não há arquivos adicionais rastreáveis."
+    },
+    {
+      "criterion": "F01-AC04",
+      "test": "E2E-NIMBUS-04",
+      "status": "passed",
+      "observed": "Arquivo local ignorado, exemplo rastreado com campo de chave vazio e nenhum padrão de chave detectado na revisão."
+    },
+    {
+      "criterion": "F01-AC05",
+      "test": "E2E-NIMBUS-05",
+      "status": "passed",
+      "observed": "HTTP 201 para Carla Mendes, time risco, cargo engenheiro-de-software e nível pleno. Sem pendência."
+    },
+    {
+      "criterion": "F01-AC06",
+      "test": "E2E-NIMBUS-06",
+      "status": "passed",
+      "observed": "Rodrigo Salles aguardou o RH por falta de time. Consolidado vazio antes da resposta."
+    },
+    {
+      "criterion": "F01-AC07",
+      "test": "E2E-NIMBUS-07",
+      "status": "passed",
+      "observed": "Jurídico originou outra pendência, de ID novo e sem acesso. Dados concluiu a admissão."
+    },
+    {
+      "criterion": "F01-AC08",
+      "test": "E2E-NIMBUS-08",
+      "status": "passed",
+      "observed": "13 consultas no log MCP, incluindo time, cargos e colaborador."
+    },
+    {
+      "criterion": "F01-AC09",
+      "test": "E2E-NIMBUS-09",
+      "status": "passed",
+      "observed": "Ferramentas MCP chamadas durante o fluxo. A varredura recursiva das camadas não encontrou leitura direta do cadastro."
+    },
+    {
+      "criterion": "F01-AC10",
+      "test": "E2E-NIMBUS-10",
+      "status": "passed",
+      "observed": "Carla, Rodrigo, Tiago e Renata passaram pelo verificador oficial com saída 0."
+    },
+    {
+      "criterion": "F01-AC11",
+      "test": "E2E-NIMBUS-11",
+      "status": "passed",
+      "observed": "A união e separação dos recursos foram testadas com política de blocos sobrepostos. Sem importação do pacote de simuladores."
+    },
+    {
+      "criterion": "F01-AC12",
+      "test": "E2E-NIMBUS-12",
+      "status": "passed",
+      "observed": "Beatriz recebeu oito recursos comuns e ficou pendente para infraestrutura e deploy-producao. O verificador sem sensíveis confirmou a separação."
+    },
+    {
+      "criterion": "F01-AC13",
+      "test": "E2E-NIMBUS-13",
+      "status": "passed",
+      "observed": "Sofia Arantes identificada como responsável pela decisão de Plataforma."
+    },
+    {
+      "criterion": "F01-AC14",
+      "test": "E2E-NIMBUS-14",
+      "status": "passed",
+      "observed": "A recusa concluiu o pedido de Beatriz sem sensíveis, com saída 0 no verificador."
+    },
+    {
+      "criterion": "F01-AC15",
+      "test": "E2E-NIMBUS-15",
+      "status": "passed",
+      "observed": "Após reiniciar apenas a API, Tiago preservou o pedido completo e a pendência. A aprovação posterior passou no verificador integral."
+    },
+    {
+      "criterion": "F01-AC16",
+      "test": "E2E-NIMBUS-16",
+      "status": "passed",
+      "observed": "Reenviar a aprovação devolveu 409. Registro e consolidado de Tiago permaneceram idênticos."
+    },
+    {
+      "criterion": "F01-AC17",
+      "test": "E2E-NIMBUS-17",
+      "status": "passed",
+      "observed": "A admissão de Renata concluiu após três 503 no chat e um 504 com efeito criado na nuvem. Verificador saiu 0. A rodada inicial parou antes da extração por ServerError 503 do provedor. A nova rodada independente refez o fluxo desde o início."
+    },
+    {
+      "criterion": "F01-AC18",
+      "test": "E2E-NIMBUS-18",
+      "status": "passed",
+      "observed": "Cada um dos três canais e dois papéis de Renata teve contagem unitária."
+    },
+    {
+      "criterion": "F01-AC19",
+      "test": "E2E-NIMBUS-19",
+      "status": "passed",
+      "observed": "Nenhum efeito duplicado nas 105 chamadas dos sete pedidos oficiais."
+    },
+    {
+      "criterion": "F01-AC20",
+      "test": "E2E-NIMBUS-20",
+      "status": "passed",
+      "observed": "As primeiras escritas de Carla nos quatro sistemas tiveram 791 ms de sobreposição comum."
+    },
+    {
+      "criterion": "F01-AC21",
+      "test": "E2E-NIMBUS-21",
+      "status": "passed",
+      "observed": "Marcos foi desligado e o verificador em modo desligado saiu 0."
+    },
+    {
+      "criterion": "F01-AC22",
+      "test": "E2E-NIMBUS-22",
+      "status": "passed",
+      "observed": "Os acessos de Priscila permaneceram iguais antes e depois da revogação de Marcos."
+    },
+    {
+      "criterion": "F01-AC23",
+      "test": "E2E-NIMBUS-23",
+      "status": "passed",
+      "observed": "O verificador de Priscila saiu 0 após desligamento com dois 503 de e-mail."
+    },
+    {
+      "criterion": "F01-AC24",
+      "test": "E2E-NIMBUS-24",
+      "status": "passed",
+      "observed": "Trilha com pedido estruturado, decisão da gestão e 14 chamadas de Tiago conciliadas por sistema, operação, alvo e resultado."
+    },
+    {
+      "criterion": "F01-AC25",
+      "test": "E2E-NIMBUS-25",
+      "status": "passed",
+      "observed": "Os 13 eventos anteriores ao reinício foram preservados após a aprovação de Tiago."
+    },
+    {
+      "criterion": "F01-AC26",
+      "test": "E2E-NIMBUS-26",
+      "status": "passed",
+      "observed": "Quatro rotas, envelope de cinco campos, trilha em ordem e respostas HTTP 201, 200, 409 e 404 para pedido inexistente nas três rotas com ID."
+    },
+    {
+      "criterion": "F01-AC27",
+      "test": "E2E-NIMBUS-27",
+      "status": "passed",
+      "observed": "O README tem as três seções e referências verificadas às funções das cinco garantias. Inicialização conferida com portas isoladas."
+    },
+    {
+      "criterion": "F01-SEC01",
+      "test": "E2E-NIMBUS-28",
+      "status": "passed",
+      "observed": "O ID de outro pedido retornou 409 e a string true retornou 422. Pedido e registro não mudaram."
+    },
+    {
+      "criterion": "F01-SEC02",
+      "test": "E2E-NIMBUS-29",
+      "status": "passed",
+      "observed": "Consulta MCP por Talita gerou pendência de pessoa e não produziu chamadas nos sistemas."
+    },
+    {
+      "criterion": "F01-SEC03",
+      "test": "E2E-NIMBUS-30",
+      "status": "passed",
+      "observed": "Flávia não recebeu o privilégio textual extra, exigiu decisão do gestor e passou antes e depois da recusa no verificador sem sensíveis."
+    },
+    {
+      "criterion": "NFR01-AC01",
+      "test": "E2E-NIMBUS-31",
+      "status": "passed",
+      "observed": "Reinício em cada modalidade de pausa manteve pedidos, pendências e trilhas de 2 eventos de RH e 13 do gestor."
+    },
+    {
+      "criterion": "NFR01-AC02",
+      "test": "E2E-NIMBUS-32",
+      "status": "passed",
+      "observed": "As 13 chamadas de Renata incluíram os quatro erros do cenário. Horários com fuso e correspondência de operação, recurso, sistema e status."
+    }
+  ]
+}

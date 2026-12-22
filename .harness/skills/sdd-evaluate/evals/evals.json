@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-evaluate",
+  "evals": [
+    {
+      "id": "eval-01",
+      "prompt": "verificar formalmente a entrega de funcionalidade recem-implementada antes de merge com contract.md",
+      "expected_trigger": true,
+      "description": "Avaliação formal pós-implementação"
+    },
+    {
+      "id": "eval-02",
+      "prompt": "avaliar criterios de aceite em sessao limpa independente zero conluio com prova visual playwright",
+      "expected_trigger": true,
+      "description": "Verificação com BDD e prova visual"
+    },
+    {
+      "id": "eval-03",
+      "prompt": "emitir eval-report com catalogo de erros e preparar artefato api.http para gate humano",
+      "expected_trigger": true,
+      "description": "Relatório e preparação de gate humano"
+    },
+    {
+      "id": "eval-04",
+      "prompt": "implementar as correcoes de codigo e escrever a rota de login",
+      "expected_trigger": false,
+      "description": "Trap: codificação pertence ao sdd-implement ou sdd-fix-runner"
+    },
+    {
+      "id": "eval-05",
+      "prompt": "consertar o teste que reprovou aplicando commit fix de retry",
+      "expected_trigger": false,
+      "description": "Aplicação de correção pertence à sdd-fix-runner"
+    },
+    {
+      "id": "eval-06",
+      "prompt": "planejar testes unitarios durante TDD e auditar se teste vale a pena",
+      "expected_trigger": false,
+      "description": "Planejamento de testes durante TDD ocorre na implementação"
+    }
+  ]
+}

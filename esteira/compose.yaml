@@ -1,0 +1,79 @@
+name: nimbus-backend
+
+x-python: &python
+  build:
+    context: ..
+    dockerfile: esteira/Dockerfile
+  init: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+
+x-health: &health
+  interval: 10s
+  timeout: 3s
+  retries: 6
+  start_period: 10s
+  start_interval: 2s
+
+services:
+  sistemas:
+    <<: *python
+    command: [uvicorn, nimbus.sistemas:app, --host, 0.0.0.0, --port, "8100"]
+    ports:
+      - "127.0.0.1:${SISTEMAS_PORT:-8100}:8100"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/openapi.json', timeout=2).close()"]
+
+  diretorio:
+    <<: *python
+    command: [python, -m, nimbus.diretorio_mcp]
+    ports:
+      - "127.0.0.1:${DIRETORIO_PORT:-8765}:8766"
+    volumes:
+      - consultas:/app/var
+    healthcheck:
+      <<: *health
+      # Evita criar sessões MCP a cada verificação de disponibilidade.
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), timeout=2).close()"]
+
+  diretorio-gateway:
+    image: nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+    network_mode: service:diretorio
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - ../infra/simuladores/diretorio.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      diretorio:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8766/livez"]
+
+  backend:
+    <<: *python
+    environment:
+      - GOOGLE_API_KEY
+      - GEMINI_API_KEY
+      - GEMINI_MODEL
+      - NIMBUS_SISTEMAS_URL=http://sistemas:8100
+      - NIMBUS_DIRETORIO_URL=http://diretorio:8766/mcp
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - pedidos:/app/var
+    depends_on:
+      sistemas:
+        condition: service_healthy
+      diretorio-gateway:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/openapi.json', timeout=2).close()"]
+
+volumes:
+  consultas:
+  pedidos:

@@ -1,0 +1,59 @@
+{
+  "skill": "sdd-prd",
+  "evals": [
+    {
+      "id": "prd-01",
+      "prompt": "quero iniciar um novo projeto greenfield e criar o PRD completo com requisitos de produto",
+      "expected_trigger": true,
+      "description": "Criação de PRD greenfield"
+    },
+    {
+      "id": "prd-02",
+      "prompt": "mapear um sistema brownfield existente com arvore docs/prd e grafo de dependencias em ondas",
+      "expected_trigger": true,
+      "description": "Mapeamento brownfield"
+    },
+    {
+      "id": "prd-03",
+      "prompt": "adicionar novos requisitos de produto e atualizar o requirements index",
+      "expected_trigger": true,
+      "description": "Evolução de requisitos de produto"
+    },
+    {
+      "id": "prd-04",
+      "prompt": "detalhe a especificacao tecnica de implementacao da feature F02 com steps no plan.md",
+      "expected_trigger": false,
+      "description": "Trap: especificação técnica executável pertence ao sdd-spec"
+    },
+    {
+      "id": "prd-05",
+      "prompt": "crie os documentos de design arquitetural C4 container e hld do sistema",
+      "expected_trigger": false,
+      "description": "Trap: design C4/HLD pertence ao sdd-design-docs"
+    },
+    {
+      "id": "prd-06",
+      "prompt": "pesquise trade-offs arquiteturais entre Kafka e RabbitMQ com chain-of-thoughts A/B/C",
+      "expected_trigger": false,
+      "description": "Pesquisa técnica isolada requer um escopo técnico definido"
+    },
+    {
+      "id": "prd-07",
+      "prompt": "mb-audit sdd-prd",
+      "expected_trigger": false,
+      "description": "O alvo do comando de auditoria é a skill sdd-prd."
+    },
+    {
+      "id": "prd-08",
+      "prompt": "/mb-audit sdd-prd",
+      "expected_trigger": false,
+      "description": "O comando com barra aciona a auditoria."
+    },
+    {
+      "id": "prd-09",
+      "prompt": "$mb-audit sdd-prd",
+      "expected_trigger": false,
+      "description": "O comando com cifrão aciona a auditoria."
+    }
+  ]
+}

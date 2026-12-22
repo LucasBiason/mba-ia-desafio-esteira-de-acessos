@@ -1,0 +1,29 @@
+server {
+    listen ${NIMBUS_BIND}:${NIMBUS_PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    access_log off;
+    error_log /dev/stderr crit;
+    server_tokens off;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    add_header Cache-Control "no-store" always;
+    client_max_body_size 64k;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_read_timeout 600s;
+    proxy_next_upstream off;
+
+    location = /livez { return 200 "ok"; }
+    location ~ ^/api/pedidos(/[A-Za-z0-9_-]+(/respostas|/trilha)?)?$ {
+        rewrite ^/api(/.*)$ $1 break;
+        proxy_pass ${NIMBUS_API_URL};
+    }
+    location ~ ^/simuladores/admin/(estado|falhas|reset)$ {
+        rewrite ^/simuladores(/.*)$ $1 break;
+        proxy_pass ${NIMBUS_SISTEMAS_URL};
+    }
+    location / { try_files $uri $uri/ =404; }
+}

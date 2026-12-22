@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-implement",
+  "evals": [
+    {
+      "id": "impl-01",
+      "prompt": "implementar uma fase planejada em sessao dedicada a partir de spec.md e plan.md",
+      "expected_trigger": true,
+      "description": "Implementação de fase planejada"
+    },
+    {
+      "id": "impl-02",
+      "prompt": "iniciar a execucao de plano SI a SI com loop de tdd e estado externo vinculado ao checkout",
+      "expected_trigger": true,
+      "description": "Loop de Step Implementation"
+    },
+    {
+      "id": "impl-03",
+      "prompt": "rodar o fechamento de fase com suite completa build e smoke no dist",
+      "expected_trigger": true,
+      "description": "Fechamento global da fase"
+    },
+    {
+      "id": "impl-04",
+      "prompt": "planejar features e criar o plano de passos e contratos tecnicos",
+      "expected_trigger": false,
+      "description": "Trap: planejar features pertence ao sdd-spec"
+    },
+    {
+      "id": "impl-05",
+      "prompt": "avaliar aceite em sessao independente zero conluio com browser playwright",
+      "expected_trigger": false,
+      "description": "Avaliação independente pertence à sdd-evaluate"
+    },
+    {
+      "id": "impl-06",
+      "prompt": "fazer deep research e avaliar trade-offs de bibliotecas antes do design",
+      "expected_trigger": false,
+      "description": "Investigação de uma escolha técnica pertence a design docs"
+    }
+  ]
+}

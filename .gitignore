@@ -2,3 +2,12 @@
 .venv/
 __pycache__/
 var/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.env.*
+!.env.example

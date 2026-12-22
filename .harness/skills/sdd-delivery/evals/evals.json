@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-delivery",
+  "evals": [
+    {
+      "id": "deliv-01",
+      "prompt": "concluir uma feature e preparar o PR e release para integracao apos testes",
+      "expected_trigger": true,
+      "description": "Abertura de PR e release"
+    },
+    {
+      "id": "deliv-02",
+      "prompt": "fazer commit push e pull request seguindo git flow e conventional commits",
+      "expected_trigger": true,
+      "description": "Git Flow e Conventional Commits"
+    },
+    {
+      "id": "deliv-03",
+      "prompt": "gerar tag semver e atualizar changelog para entrega limpa",
+      "expected_trigger": true,
+      "description": "Tag SemVer e entrega"
+    },
+    {
+      "id": "deliv-04",
+      "prompt": "executar acoes sem permissao humana explicita para commit ou push",
+      "expected_trigger": false,
+      "description": "Publicação exige autorização correspondente"
+    },
+    {
+      "id": "deliv-05",
+      "prompt": "fechar features apos merge consolidando os ACs no prd progress",
+      "expected_trigger": true,
+      "description": "Consolidação pós-merge faz parte da entrega"
+    },
+    {
+      "id": "deliv-06",
+      "prompt": "implementar o codigo da feature e rodar testes locais",
+      "expected_trigger": false,
+      "description": "Trap: implementação pertence ao sdd-implement"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-codereview",
+  "evals": [
+    {
+      "id": "cr-01",
+      "prompt": "revisar feature ou branch antes do merge procurando bugs e riscos",
+      "expected_trigger": true,
+      "description": "Code review pré-merge"
+    },
+    {
+      "id": "cr-02",
+      "prompt": "fazer code review do diff e pr review checando seguranca owasp",
+      "expected_trigger": true,
+      "description": "Revisão de código com OWASP"
+    },
+    {
+      "id": "cr-03",
+      "prompt": "revisao de codigo em sessao independente checando n+1 e performance de banco",
+      "expected_trigger": true,
+      "description": "Revisão multidimensional"
+    },
+    {
+      "id": "cr-04",
+      "prompt": "fazer avaliacao formal de criterios de aceite com testes reais e screenshots",
+      "expected_trigger": false,
+      "description": "Verificação formal de aceite pertence à sdd-evaluate"
+    },
+    {
+      "id": "cr-05",
+      "prompt": "fazer limpeza de codigo cosmetica removendo imports orfaos",
+      "expected_trigger": false,
+      "description": "Execução de limpeza pertence a uma correção ou SI autorizado"
+    },
+    {
+      "id": "cr-06",
+      "prompt": "implementar as correcoes de codigo no ciclo de retry",
+      "expected_trigger": false,
+      "description": "Trap: correções pertencem ao sdd-fix-runner"
+    }
+  ]
+}

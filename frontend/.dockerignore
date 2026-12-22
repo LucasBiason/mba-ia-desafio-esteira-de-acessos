@@ -1,0 +1,13 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!eslint.config.js
+!entrypoint.sh
+!nginx.conf.template
+!src/
+!src/**
+!tests/
+!tests/**

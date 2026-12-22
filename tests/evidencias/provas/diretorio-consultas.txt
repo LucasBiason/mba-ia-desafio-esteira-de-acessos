@@ -1,0 +1,14 @@
+2026-12-22T15:27:40.375+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:27:40.415+00:00 listar_cargos {}
+2026-12-22T15:28:22.300+00:00 consultar_time {"nome_ou_id": "Risco"}
+2026-12-22T15:28:22.332+00:00 listar_cargos {}
+2026-12-22T15:28:31.843+00:00 consultar_time {"nome_ou_id": "Dados"}
+2026-12-22T15:28:31.871+00:00 listar_cargos {}
+2026-12-22T15:28:46.798+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:28:46.829+00:00 listar_cargos {}
+2026-12-22T15:28:52.731+00:00 consultar_time {"nome_ou_id": "Plataforma"}
+2026-12-22T15:28:52.762+00:00 listar_cargos {}
+2026-12-22T15:29:12.400+00:00 consultar_time {"nome_ou_id": "Pagamentos"}
+2026-12-22T15:29:12.435+00:00 listar_cargos {}
+2026-12-22T15:29:20.939+00:00 consultar_colaborador {"nome_ou_email": "Marcos Vieira"}
+2026-12-22T15:29:31.411+00:00 consultar_colaborador {"nome_ou_email": "Priscila Alencar"}

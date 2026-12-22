@@ -1,0 +1,19 @@
+{
+  "revision": "3cc0e099c6b35afb999dbef17a82f097c2ec44eb",
+  "playwright": {
+    "startTime": "2026-12-22T15:27:35.069Z",
+    "duration": 123893.422,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "chamadas_simuladores": 105,
+  "duplicacoes": 0,
+  "pedidos": 8,
+  "consultas_mcp": 14,
+  "capturas": 23,
+  "bundle_sha256": {
+    "index-BmHUAYFZ.js": "164fff3863db7d3615e8394b5f1f71393d5eadc80c916ff3956e271b0aa221b0"
+  }
+}

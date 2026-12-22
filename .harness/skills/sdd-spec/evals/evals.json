@@ -1,0 +1,41 @@
+{
+  "skill": "sdd-spec",
+  "evals": [
+    {
+      "id": "spec-01",
+      "prompt": "detalhar tecnicamente a feature F01 do PRD antes de escrever codigo",
+      "expected_trigger": true,
+      "description": "Especificação técnica de feature a partir do PRD"
+    },
+    {
+      "id": "spec-02",
+      "prompt": "preciso planejar passos de implementacao e gerar o plan.md com implementation steps",
+      "expected_trigger": true,
+      "description": "Planejamento técnico com SIs"
+    },
+    {
+      "id": "spec-03",
+      "prompt": "gerar technical spec e contract.md em batch mode para as features da wave 1",
+      "expected_trigger": true,
+      "description": "Geração de spec em Batch Mode"
+    },
+    {
+      "id": "spec-04",
+      "prompt": "fazer levantamento de requisitos de produto e escopo geral com o cliente",
+      "expected_trigger": false,
+      "description": "Trap: requisitos de produto pertencem ao sdd-prd"
+    },
+    {
+      "id": "spec-05",
+      "prompt": "estruturar os documentos de design arquitetural C4 contexto e container",
+      "expected_trigger": false,
+      "description": "Trap: arquitetura macro pertence ao sdd-design-docs"
+    },
+    {
+      "id": "spec-06",
+      "prompt": "escrever o codigo e implementar a solucao nos arquivos src/",
+      "expected_trigger": false,
+      "description": "Trap: codificação pertence ao sdd-implement"
+    }
+  ]
+}
